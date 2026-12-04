@@ -6,8 +6,13 @@
   <meta name="theme-color" content="#180509">
   <title>Приглашение</title>
 
+  <!-- Подключаем элегантный шрифт Cinzel для второй страницы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+
   <style>
-    /* ОСНОВНОЙ ШРИФТ (для заголовка) */
+    /* ОСНОВНОЙ ШРИФТ (для заголовка на 1 странице) */
     @font-face {
       font-family: "Sloop ScriptOne";
       src: url("Sloop-ScriptOne.ttf") format("truetype");
@@ -16,7 +21,7 @@
       font-display: swap;
     }
 
-    /* ДОПОЛНИТЕЛЬНЫЙ ШРИФТ (для подсказки и второй страницы) */
+    /* ДОПОЛНИТЕЛЬНЫЙ ШРИФТ (для подсказки на 1 странице) */
     @font-face {
       font-family: "Forum";
       src: url("Forum-Regular.ttf") format("truetype");
@@ -49,12 +54,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      /* ОЧЕНЬ МЕДЛЕННАЯ И ПЛАВНАЯ АНИМАЦИЯ (4 секунды) */
+      /* Медленная и плавная анимация шторки (4 секунды) */
       transition: transform 4s cubic-bezier(0.77, 0, 0.175, 1);
       will-change: transform;
     }
 
-    /* СТРАНИЦА 1 (Фон и текст) */
+    /* =========================================
+       СТРАНИЦА 1 (Фон и текст приглашения)
+       ========================================= */
     .page-1 {
       z-index: 2;
       cursor: pointer;
@@ -64,7 +71,7 @@
       background-repeat: no-repeat;
     }
 
-    /* Легкое затемнение как в оригинале */
+    /* Легкое затемнение для читаемости текста */
     .page-1::before {
       content: "";
       position: absolute;
@@ -84,7 +91,6 @@
       transform: translateY(-100%);
     }
 
-    /* Контент на первой странице */
     .content {
       text-align: center;
       padding: 20px;
@@ -99,7 +105,7 @@
       opacity: 0;
     }
 
-    /* Заголовок с рукописным шрифтом Sloop ScriptOne — УВЕЛИЧЕН */
+    /* Заголовок */
     .title {
       font-family: "Sloop ScriptOne", cursive;
       color: #fff7fb;
@@ -108,13 +114,12 @@
       line-height: 1.2;
       white-space: nowrap;
       padding: 0 10px;
-      
       text-shadow:
         0 0 10px rgba(255, 255, 255, 0.8),
         0 0 25px rgba(255, 205, 225, 0.5);
     }
 
-    /* Подсказка с классическим шрифтом Forum — УМЕНЬШЕНА */
+    /* Подсказка */
     .hint {
       font-family: 'Forum', serif;
       font-size: clamp(12px, 2vw, 16px);
@@ -130,29 +135,84 @@
       50% { opacity: 1; }
     }
 
-    /* СТРАНИЦА 2 (Новая страница, которая открывается) */
+    /* =========================================
+       СТРАНИЦА 2 (Имена и дата)
+       ========================================= */
     .page-2 {
       z-index: 1;
-      background-color: #120306;
-      color: #ffffff;
-      text-align: center;
-      padding: 20px;
-      font-family: 'Forum', serif;
+      background-image: url("image 77.jpeg");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
     }
 
-    .page-2 h2 {
-      font-size: clamp(28px, 5vw, 52px);
-      font-weight: 400;
-      margin-bottom: 20px;
-      letter-spacing: 1px;
+    /* Легкое затемнение для второй страницы */
+    .page-2::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(24, 5, 9, 0.35); 
+      z-index: 0;
     }
 
-    .page-2 p {
-      font-size: clamp(16px, 3vw, 22px);
+    /* Контейнер для имен */
+    .invitation-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      color: #e8dccc; /* Сливочно-бежевый цвет как на скрине */
+    }
+
+    /* Раскладка имен */
+    .names-layout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2vw;
+    }
+
+    .name-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.8; /* Уменьшаем отступ между буквами */
+    }
+
+    /* Большие буквы A и I */
+    .big-letter {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(80px, 12vw, 160px);
       font-weight: 400;
-      color: rgba(255, 255, 255, 0.7);
-      max-width: 600px;
-      line-height: 1.6;
+    }
+
+    /* Текст имен ALINA и IVAN */
+    .name-text {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(20px, 3.5vw, 38px);
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      margin: 15px 0;
+    }
+
+    /* Амперсанд & */
+    .ampersand {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 400;
+      margin-top: -20px; /* Выравнивание по центру */
+    }
+
+    /* Дата */
+    .date-text {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(16px, 2.5vw, 28px);
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      margin-top: 60px;
     }
 
     /* Адаптация для мобильных устройств */
@@ -162,6 +222,23 @@
       }
       .hint {
         font-size: clamp(11px, 3vw, 14px);
+      }
+      .big-letter {
+        font-size: clamp(60px, 15vw, 80px);
+      }
+      .name-text {
+        font-size: clamp(14px, 4vw, 20px);
+        margin: 8px 0;
+      }
+      .ampersand {
+        font-size: clamp(30px, 8vw, 40px);
+        margin-top: -10px;
+      }
+      .date-text {
+        margin-top: 40px;
+      }
+      .names-layout {
+        gap: 1vw;
       }
     }
   </style>
@@ -177,10 +254,33 @@
     </div>
   </div>
 
-  <!-- ВТОРАЯ СТРАНИЦА (то, что откроется) -->
+  <!-- ВТОРАЯ СТРАНИЦА (Имена и дата) -->
   <div class="page page-2" id="page2">
-    <h2>Добро пожаловать!</h2>
-    <p>Здесь будет ваша новая страница. Вы можете добавить сюда любую информацию: дату, время, место проведения или другие важные детали.</p>
+    <div class="invitation-content">
+      <div class="names-layout">
+        
+        <!-- Левая часть (ALINA) -->
+        <div class="name-column">
+          <div class="big-letter">A</div>
+          <div class="name-text">ALINA</div>
+          <div class="big-letter">A</div>
+        </div>
+
+        <!-- Центр (&) -->
+        <div class="ampersand">&</div>
+
+        <!-- Правая часть (IVAN) -->
+        <div class="name-column">
+          <div class="big-letter">I</div>
+          <div class="name-text">IVAN</div>
+          <div class="big-letter">I</div>
+        </div>
+
+      </div>
+
+      <!-- Дата -->
+      <div class="date-text">01 . 12 . 2026</div>
+    </div>
   </div>
 
   <script>
