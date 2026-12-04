@@ -6,16 +6,20 @@
   <meta name="theme-color" content="#180509">
   <title>Приглашение</title>
 
-  <!-- Подключаем шрифт для подсказки -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-
   <style>
-    /* Оригинальный шрифт для заголовка */
+    /* ОСНОВНОЙ ШРИФТ (для заголовка) */
     @font-face {
-      font-family: "Classica Two";
-      src: url("Classica Two.ttf") format("truetype");
+      font-family: "Sloop ScriptOne";
+      src: url("Sloop-ScriptOne.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ДОПОЛНИТЕЛЬНЫЙ ШРИФТ (для подсказки и второй страницы) */
+    @font-face {
+      font-family: "Forum";
+      src: url("Forum-Regular.ttf") format("truetype");
       font-weight: normal;
       font-style: normal;
       font-display: swap;
@@ -86,37 +90,38 @@
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 40px;
+      gap: 30px;
       align-items: center;
-      transition: opacity 0.8s ease; /* Текст исчезнет до того, как штора уедет полностью */
+      transition: opacity 0.8s ease;
     }
 
     .page-1.opened .content {
       opacity: 0;
     }
 
-    /* Заголовок с оригинальным шрифтом и свечением */
+    /* Заголовок с рукописным шрифтом Sloop ScriptOne */
     .title {
-      font-family: "Classica Two", Georgia, serif;
+      font-family: "Sloop ScriptOne", cursive;
       color: #fff7fb;
-      font-size: clamp(22px, 4.5vw, 56px); /* Размер адаптирован под одну строку */
+      font-size: clamp(32px, 5.5vw, 72px); /* Размер адаптирован под одну строку */
       font-weight: normal;
-      line-height: 1.1;
+      line-height: 1.2;
       white-space: nowrap; /* Запрещаем перенос на новую строку */
+      padding: 0 10px;
       
       text-shadow:
-        0 0 8px rgba(255, 255, 255, 0.7),
-        0 0 22px rgba(255, 205, 225, 0.42);
+        0 0 10px rgba(255, 255, 255, 0.8),
+        0 0 25px rgba(255, 205, 225, 0.5);
     }
 
-    /* Подсказка с современным шрифтом */
+    /* Подсказка с классическим шрифтом Forum */
     .hint {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(12px, 2.5vw, 18px);
+      font-family: 'Forum', serif;
+      font-size: clamp(16px, 3vw, 22px);
       font-weight: 400;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(255, 255, 255, 0.8);
       animation: pulse 2.5s infinite ease-in-out;
     }
 
@@ -132,24 +137,30 @@
       color: #ffffff;
       text-align: center;
       padding: 20px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Forum', serif; /* Используем Forum для второй страницы */
     }
 
     .page-2 h2 {
-      font-size: clamp(24px, 5vw, 48px);
-      font-weight: 300;
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 400;
       margin-bottom: 20px;
       letter-spacing: 1px;
     }
 
     .page-2 p {
       font-size: clamp(16px, 3vw, 22px);
-      font-weight: 300;
+      font-weight: 400;
       color: rgba(255, 255, 255, 0.7);
       max-width: 600px;
       line-height: 1.6;
     }
 
+    /* Адаптация для мобильных устройств */
+    @media (max-width: 600px) {
+      .title {
+        font-size: clamp(24px, 6vw, 40px);
+      }
+    }
   </style>
 </head>
 
