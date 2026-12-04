@@ -41,6 +41,7 @@
       background-color: #180509;
     }
 
+    /* Включаем скролл только после открытия */
     html.scrollable,
     body.scrollable {
       overflow-x: hidden;
@@ -144,6 +145,7 @@
     ========================================= */
     .section-names {
       position: relative;
+      z-index: 2;
       width: 100%;
       min-height: 100vh;
       min-height: 100dvh;
@@ -252,19 +254,17 @@
     ========================================= */
     .section-details {
       position: relative;
+      z-index: 1;
       width: 100%;
-      /* Убираем жесткую высоту, чтобы блок занимал столько места, сколько нужно контенту */
-      min-height: 100vh;
       background-color: #fcfbf9;
       color: #1a1a1a;
       display: flex;
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      /* Убираем отступ справа, чтобы прижать фото к краю */
       padding: 10vh 0 10vh 8vw;
       gap: 20px;
-      overflow: hidden; /* Обрезаем то, что вылезает за края */
+      overflow: hidden;
     }
 
     .text-side {
@@ -275,7 +275,6 @@
       align-items: flex-start;
       justify-content: center;
       max-width: 650px;
-      z-index: 2;
     }
 
     .title-3 {
@@ -295,10 +294,10 @@
       letter-spacing: 1px;
     }
 
-    /* УВЕЛИЧЕННАЯ ДАТА */
+    /* УВЕЛИЧЕННАЯ В 2 РАЗА ДАТА */
     .date-large-3 {
       font-family: "Sloop ScriptOne", cursive; 
-      font-size: clamp(50px, 7vw, 100px); /* Сделали заметно больше */
+      font-size: clamp(100px, 14vw, 200px); /* Размер увеличен в 2 раза */
       font-weight: normal;
       color: #4a0e1c;
       letter-spacing: 0.05em;
@@ -308,10 +307,10 @@
       line-height: 1;
     }
 
-    /* АНИМАЦИЯ ТЕКСТА СВЕРХУ ВНИЗ */
+    /* Анимация текста сверху вниз */
     .fade-up-element {
       opacity: 0;
-      transform: translateY(-40px); /* Начинаем сверху */
+      transform: translateY(-40px);
       transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
@@ -320,46 +319,38 @@
       transform: translateY(0);
     }
 
-    /* Каскадная задержка появления */
     .section-details.active .fade-up-element:nth-child(1) { transition-delay: 0.1s; }
     .section-details.active .fade-up-element:nth-child(2) { transition-delay: 0.3s; }
     .section-details.active .fade-up-element:nth-child(3) { transition-delay: 0.5s; }
 
     /* Фотография */
     .image-side {
-      flex: 1.2; /* Даем фото чуть больше места */
+      flex: 1.2;
       min-width: 0;
       display: flex;
-      justify-content: flex-end; /* Прижимаем к правому краю */
-      align-items: center;
+      justify-content: flex-end;
+      align-items: flex-end;
       position: relative;
-      height: 100%;
-      z-index: 1;
+      height: 75vh;
+      overflow: hidden;
     }
 
     .glamour-image {
       display: block;
-      width: 100%; /* Занимает всю ширину контейнера */
-      max-height: 90vh;
-      object-fit: contain;
-      object-position: right center; /* Выравниваем по правому краю */
+      width: 100%;
+      height: 100%;
+      object-fit: cover; 
+      object-position: right bottom; 
       
       opacity: 0;
-      /* Начинаем анимацию далеко справа и немного повернутыми */
       transform: translateX(300px) rotate(10deg) scale(0.9);
-      /* МЕДЛЕННАЯ АНИМАЦИЯ (2.5 секунды) */
       transition: opacity 2.5s ease, transform 2.5s cubic-bezier(0.2, 0.8, 0.2, 1);
       filter: drop-shadow(0 20px 30px rgba(74, 14, 28, 0.15));
-      
-      /* Небольшое обрезание правого края */
-      margin-right: -5%; 
     }
 
     .section-details.active .glamour-image {
       opacity: 1;
-      /* Возвращаем на место (с учетом отрицательного margin) */
       transform: translateX(0) rotate(0deg) scale(1);
-      /* Легкое парение */
       animation: floatImage 5s ease-in-out infinite alternate 2.5s;
     }
 
@@ -388,19 +379,22 @@
 
       .title-3 { font-size: clamp(32px, 8vw, 50px); }
       .subtitle-3 { font-size: clamp(15px, 4vw, 18px); }
-      .date-large-3 { font-size: clamp(45px, 10vw, 70px); }
+      
+      /* Увеличенная дата для мобильных */
+      .date-large-3 { font-size: clamp(90px, 20vw, 140px); }
 
       .image-side {
         width: 100%;
         flex: none;
+        height: 50vh;
         justify-content: center;
-        margin-right: 0;
       }
       
       .glamour-image {
-        width: 90%;
-        max-height: 50vh;
-        margin-right: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right bottom;
         transform: translateX(150px) rotate(10deg) scale(0.9);
       }
       
@@ -467,7 +461,6 @@
     </div>
 
     <div class="image-side">
-      <!-- Изображение прижато к правому краю и немного обрезано -->
       <img src="шампанское.png" alt="Шампанское" class="glamour-image">
     </div>
 
@@ -515,9 +508,14 @@
       function enableScroll() {
         if (scrollEnabled) return;
         scrollEnabled = true;
+
+        // Сброс скролла в самый верх
+        window.scrollTo(0, 0);
+
         html.classList.add("scrollable");
         body.classList.add("scrollable");
         curtain.style.display = "none";
+
         setTimeout(() => { animateLetters(); }, 300);
       }
 
@@ -541,7 +539,7 @@
         }, 4500);
       });
 
-      // 5. АНИМАЦИЯ БЕЛОГО БЛОКА (Только когда виден почти полностью)
+      // 5. АНИМАЦИЯ БЕЛОГО БЛОКА
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -549,7 +547,7 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.6 }); // 0.6 означает, что блок должен быть виден на 60%, чтобы анимация запустилась
+      }, { threshold: 0.6 });
 
       observer.observe(sectionDetails);
     });
