@@ -1,641 +1,703 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#180508">
-
-  <title>Свадебное приглашение</title>
-
-  <style>
-    /* =========================================
-       1. ШРИФТЫ
-       ========================================= */
-
-    @font-face {
-      font-family: "Luga";
-      src: url("ofont.ru_LugaExtraAd.ttf") format("truetype");
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@300;400;500&display=swap');
-
-    /* =========================================
-       2. ОСНОВНЫЕ НАСТРОЙКИ
-       ========================================= */
-
-    :root {
-      --red: #7b101d;
-      --dark-red: #26070c;
-      --gold: #f2dfc0;
-      --white: #fffaf5;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    body {
-      background: #fff;
-      font-family: "Manrope", sans-serif;
-    }
-
-    /* =========================================
-       3. ОСНОВНОЙ ЭКРАН
-       ========================================= */
-
-    .invitation {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      background: #fff;
-      isolation: isolate;
-    }
-
-    /* Фоновое изображение */
-
-    .scene-bg {
-      position: absolute;
-      inset: -2%;
-      z-index: 0;
-
-      background-image:
-        linear-gradient(
-          to bottom,
-          rgba(20, 0, 4, 0.15),
-          rgba(20, 0, 4, 0.15)
-        ),
-        url("image 77.jpeg");
-
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-
-      transform: scale(1.04);
-      transition:
-        transform 1.2s ease,
-        opacity 1.5s ease;
-
-      will-change: transform, opacity;
-    }
-
-    /* Затемнение по краям */
-
-    .scene-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-
-      background:
-        radial-gradient(
-          ellipse at center,
-          transparent 35%,
-          rgba(15, 0, 3, 0.2) 70%,
-          rgba(10, 0, 2, 0.65) 100%
-        );
-
-      opacity: 0.9;
-      transition: opacity 1.5s ease;
-    }
-
-    /* =========================================
-       4. СЕРДЦЕ
-       ========================================= */
-
-    .heart-stage {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      pointer-events: none;
-    }
-
-    .heart {
-      position: relative;
-
-      width: min(78vw, 560px);
-      height: min(78vw, 560px);
-
-      max-height: 76vh;
-      max-height: 76dvh;
-
-      opacity: 0;
-      transform: scale(0.15);
-
-      clip-path: polygon(
-        50% 91%,
-        39% 82%,
-        27% 72%,
-        15% 59%,
-        7% 48%,
-        2% 36%,
-        3% 25%,
-        9% 15%,
-        19% 9%,
-        30% 9%,
-        40% 14%,
-        50% 25%,
-        60% 14%,
-        70% 9%,
-        81% 9%,
-        91% 15%,
-        97% 25%,
-        98% 36%,
-        93% 48%,
-        85% 59%,
-        73% 72%,
-        61% 82%
-      );
-
-      background-image:
-        linear-gradient(
-          rgba(60, 0, 10, 0.08),
-          rgba(60, 0, 10, 0.08)
-        ),
-        url("image 77.jpeg");
-
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-
-      filter: brightness(1.06) saturate(1.08);
-
-      transition:
-        opacity 1.8s ease,
-        transform 2.4s cubic-bezier(0.2, 0.8, 0.2, 1),
-        filter 2s ease;
-
-      will-change: transform, opacity;
-    }
-
-    /* Мягкое свечение вокруг сердца */
-
-    .heart-glow {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-
-      background: rgba(210, 30, 55, 0.35);
-      filter: blur(55px);
-      opacity: 0;
-
-      transform: scale(0.6);
-
-      transition:
-        opacity 2s ease,
-        transform 2.5s ease;
-    }
-
-    /* =========================================
-       5. ТЕКСТ ПРИГЛАШЕНИЯ
-       ========================================= */
-
-    .invitation-text {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-
-      padding: 24px;
-      padding-bottom: 5vh;
-
-      color: var(--white);
-      text-align: center;
-
-      opacity: 0;
-      transform: translateY(28px);
-
-      transition:
-        opacity 1.8s ease,
-        transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
-
-      pointer-events: none;
-    }
-
-    .invitation-caption {
-      margin-bottom: 18px;
-
-      font-family: "Manrope", sans-serif;
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.38em;
-      text-transform: uppercase;
-
-      opacity: 0;
-      transform: translateY(12px);
-
-      transition:
-        opacity 1.2s ease,
-        transform 1.4s ease;
-    }
-
-    .invitation-title {
-      margin: 0;
-
-      font-family: "Luga", "Cormorant Garamond", serif;
-      font-size: clamp(42px, 8vw, 94px);
-      font-weight: normal;
-      line-height: 1.05;
-
-      color: #fff9f0;
-
-      text-shadow:
-        0 0 18px rgba(255, 230, 215, 0.25),
-        0 2px 20px rgba(30, 0, 0, 0.3);
-
-      opacity: 0;
-      transform: translateY(25px);
-
-      transition:
-        opacity 1.8s ease,
-        transform 1.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .invitation-names {
-      margin-top: 20px;
-
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(22px, 4vw, 34px);
-      font-weight: 300;
-      letter-spacing: 0.04em;
-
-      color: var(--gold);
-
-      opacity: 0;
-      transform: translateY(20px);
-
-      transition:
-        opacity 1.8s ease,
-        transform 1.8s ease;
-    }
-
-    .invitation-date {
-      margin-top: 24px;
-
-      font-family: "Manrope", sans-serif;
-      font-size: 10px;
-      font-weight: 300;
-      letter-spacing: 0.35em;
-
-      color: rgba(255, 250, 245, 0.85);
-
-      opacity: 0;
-      transform: translateY(15px);
-
-      transition:
-        opacity 1.8s ease,
-        transform 1.8s ease;
-    }
-
-    /* =========================================
-       6. ПЕРВЫЙ ЭКРАН — ЗАКРЫТЫЕ ШТОРЫ
-       ========================================= */
-
-    .curtains {
-      position: absolute;
-      inset: 0;
-      z-index: 10;
-
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .curtain {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-
-      width: 50.5%;
-
-      background-color: #650813;
-
-      background-image:
-        repeating-linear-gradient(
-          90deg,
-          rgba(0, 0, 0, 0.5) 0%,
-          rgba(0, 0, 0, 0.25) 3%,
-          rgba(255, 80, 90, 0.1) 7%,
-          rgba(255, 70, 80, 0.24) 10%,
-          rgba(30, 0, 4, 0.3) 14%,
-          rgba(0, 0, 0, 0.5) 18%
-        );
-
-      box-shadow:
-        inset 0 0 45px rgba(0, 0, 0, 0.45);
-
-      transition:
-        transform 2.5s cubic-bezier(0.77, 0, 0.18, 1),
-        opacity 1.4s ease;
-    }
-
-    .curtain-left {
-      left: 0;
-      transform-origin: top left;
-    }
-
-    .curtain-right {
-      right: 0;
-      transform-origin: top right;
-    }
-
-    /* Верхняя декоративная складка */
-
-    .curtain-top {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 13vh;
-
-      background:
-        linear-gradient(
-          to bottom,
-          rgba(25, 0, 3, 0.85),
-          rgba(100, 5, 15, 0.3),
-          transparent
-        );
-
-      transition: opacity 1s ease;
-    }
-
-    /* =========================================
-       7. СОСТОЯНИЯ АНИМАЦИИ
-       ========================================= */
-
-    /* Появление сердца */
-
-    .invitation.show-heart .heart {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .invitation.show-heart .heart-glow {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    /* Появление текста */
-
-    .invitation.show-text .invitation-text {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .invitation.show-text .invitation-caption {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 0.3s;
-    }
-
-    .invitation.show-text .invitation-title {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 0.6s;
-    }
-
-    .invitation.show-text .invitation-names {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 0.9s;
-    }
-
-    .invitation.show-text .invitation-date {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 1.2s;
-    }
-
-    /* Шторы уходят вверх */
-
-    .invitation.open-curtains .curtain-left {
-      transform: translateY(-110%);
-    }
-
-    .invitation.open-curtains .curtain-right {
-      transform: translateY(-110%);
-    }
-
-    .invitation.open-curtains .curtain-top {
-      opacity: 0;
-    }
-
-    /* В конце появляется чистый экран */
-
-    .invitation.finish .scene-bg {
-      opacity: 0;
-      transform: translateY(-15%) scale(1.1);
-    }
-
-    .invitation.finish .scene-vignette {
-      opacity: 0;
-    }
-
-    .invitation.finish .heart-stage,
-    .invitation.finish .invitation-text {
-      opacity: 0;
-      transition: opacity 1.3s ease;
-    }
-
-    .invitation.finish .curtains {
-      opacity: 0;
-      transition: opacity 1.3s ease;
-    }
-
-    /* =========================================
-       8. АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
-       ========================================= */
-
-    @media (max-width: 600px) {
-      .scene-bg {
-        background-position: center;
-      }
-
-      .heart {
-        width: min(92vw, 460px);
-        height: min(92vw, 460px);
-        max-height: 70vh;
-        max-height: 70dvh;
-      }
-
-      .invitation-text {
-        padding: 20px;
-        padding-bottom: 6vh;
-      }
-
-      .invitation-caption {
-        font-size: 8px;
-        letter-spacing: 0.3em;
-        margin-bottom: 12px;
-      }
-
-      .invitation-title {
-        font-size: clamp(38px, 11vw, 64px);
-      }
-
-      .invitation-names {
-        margin-top: 14px;
-        font-size: 24px;
-      }
-
-      .invitation-date {
-        margin-top: 18px;
-        font-size: 9px;
-      }
-
-      .heart-glow {
-        filter: blur(35px);
-      }
-    }
-
-    /* Если пользователь отключил анимации */
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170307">
+
+<title>Свадебное приглашение</title>
+
+<style>
+@font-face {
+  font-family: "Luga";
+  src: url("ofont.ru_LugaExtraAd.ttf") format("truetype");
+  font-display: swap;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Manrope:wght@300;400;500&display=swap');
+
+:root {
+  --gold: #f9e6c6;
+  --white: #fffaf3;
+  --red: #b51c34;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #fff;
+  font-family: "Manrope", sans-serif;
+}
+
+.invitation {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #fff;
+  isolation: isolate;
+}
+
+/* =========================================
+   ИСХОДНОЕ ФОТО
+   ========================================= */
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background-image: url("Изображение 77.jpeg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  transform: scale(1.02);
+  transition:
+    transform 2s ease,
+    opacity 1.5s ease;
+}
+
+/* Легкое затемнение фото */
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 0, 5, 0.12),
+      rgba(20, 0, 5, 0.08) 45%,
+      rgba(20, 0, 5, 0.35)
+    );
+}
+
+/* =========================================
+   СВЕТОВАЯ ПРОЕКЦИЯ
+   ========================================= */
+
+.projection {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+
+  opacity: 0;
+  transform: scale(0.94);
+
+  transition:
+    opacity 2s ease,
+    transform 2.5s cubic-bezier(.2,.8,.2,1);
+}
+
+.heart-light {
+  position: relative;
+
+  width: min(76vw, 570px);
+  aspect-ratio: 1 / 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  filter:
+    drop-shadow(0 0 12px rgba(255, 40, 65, .75))
+    drop-shadow(0 0 35px rgba(255, 35, 65, .55))
+    drop-shadow(0 0 90px rgba(255, 30, 65, .25));
+
+  animation: heartPulse 5s ease-in-out infinite;
+}
+
+/* SVG-сердце */
+
+.heart-svg {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+/* Контур сердца */
+
+.heart-outline {
+  fill: rgba(255, 40, 65, 0.045);
+
+  stroke: rgba(255, 220, 210, 0.95);
+  stroke-width: 1.3;
+
+  filter:
+    drop-shadow(0 0 5px rgba(255, 65, 80, 1))
+    drop-shadow(0 0 18px rgba(255, 30, 60, .85));
+
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+
+  transition: stroke-dashoffset 3s ease;
+}
+
+/* Внутреннее свечение */
+
+.heart-inner {
+  fill: url(#heartGradient);
+
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+/* Свет внутри сердца */
+
+.heart-beam {
+  position: absolute;
+
+  width: 80%;
+  height: 65%;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 110, 125, .23),
+      rgba(255, 35, 65, .08) 45%,
+      transparent 75%
+    );
+
+  filter: blur(35px);
+  opacity: 0.8;
+
+  animation: beamPulse 4s ease-in-out infinite;
+}
+
+/* =========================================
+   ТЕКСТ ВНУТРИ СЕРДЦА
+   ========================================= */
+
+.heart-content {
+  position: relative;
+  z-index: 3;
+
+  width: 76%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  color: var(--white);
+
+  padding-top: 5%;
+}
+
+.eyebrow {
+  margin-bottom: 20px;
+
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+
+  color: rgba(255, 235, 220, .85);
+
+  opacity: 0;
+  transform: translateY(12px);
+
+  transition:
+    opacity 1.5s ease,
+    transform 1.5s ease;
+}
+
+.heart-title {
+  margin: 0;
+
+  font-family: "Luga", "Cormorant Garamond", serif;
+  font-size: clamp(30px, 6vw, 66px);
+  font-weight: normal;
+  line-height: 1.15;
+
+  color: #fff8f1;
+
+  text-shadow:
+    0 0 10px rgba(255, 230, 215, .7),
+    0 0 30px rgba(255, 100, 120, .5);
+
+  opacity: 0;
+  transform: translateY(20px);
+
+  transition:
+    opacity 1.8s ease,
+    transform 1.8s ease;
+}
+
+.heart-subtitle {
+  margin-top: 20px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 300;
+  letter-spacing: .08em;
+
+  color: var(--gold);
+
+  opacity: 0;
+  transform: translateY(15px);
+
+  transition:
+    opacity 1.8s ease,
+    transform 1.8s ease;
+}
+
+/* =========================================
+   КНОПКА ОТКРЫТИЯ
+   ========================================= */
+
+.open-button {
+  position: relative;
+  z-index: 5;
+
+  margin-top: 38px;
+  padding: 15px 26px;
+
+  border: 1px solid rgba(255, 240, 220, .7);
+  border-radius: 0;
+
+  background: rgba(100, 0, 15, .12);
+  color: #fff8ef;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  box-shadow:
+    0 0 20px rgba(255, 80, 100, .15),
+    inset 0 0 15px rgba(255, 80, 100, .08);
+
+  backdrop-filter: blur(3px);
+
+  opacity: 0;
+  transform: translateY(18px);
+
+  transition:
+    opacity 1.5s ease,
+    transform 1.5s ease,
+    background .4s ease,
+    box-shadow .4s ease,
+    border-color .4s ease;
+}
+
+.open-button:hover {
+  background: rgba(255, 230, 215, .15);
+  border-color: #fff4e5;
+
+  box-shadow:
+    0 0 25px rgba(255, 100, 120, .5),
+    0 0 60px rgba(255, 50, 80, .2);
+}
+
+.open-button:active {
+  transform: scale(.97);
+}
+
+/* =========================================
+   ШТОРЫ
+   ========================================= */
+
+.curtains {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+
+  width: 50.5%;
+
+  background-color: #690817;
+
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0,0,0,.7) 0%,
+      rgba(0,0,0,.25) 3%,
+      rgba(255,70,85,.22) 7%,
+      rgba(255,40,65,.4) 10%,
+      rgba(30,0,4,.35) 14%,
+      rgba(0,0,0,.65) 18%
+    );
+
+  box-shadow:
+    inset 0 0 45px rgba(0,0,0,.5);
+
+  transition:
+    transform 2.8s cubic-bezier(.77,0,.18,1),
+    opacity 1.5s ease;
+}
+
+.curtain-left {
+  left: 0;
+}
+
+.curtain-right {
+  right: 0;
+}
+
+.curtain-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 12vh;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(20,0,3,.8),
+      rgba(100,5,15,.3),
+      transparent
+    );
+
+  transition: opacity 1s ease;
+}
+
+/* =========================================
+   ПОЯВЛЕНИЕ СЕРДЦА
+   ========================================= */
+
+.invitation.show-projection .projection {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.invitation.show-projection .heart-outline {
+  stroke-dashoffset: 0;
+}
+
+.invitation.show-projection .heart-inner {
+  opacity: 1;
+}
+
+/* =========================================
+   ПОЯВЛЕНИЕ ТЕКСТА
+   ========================================= */
+
+.invitation.show-text .eyebrow {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: .4s;
+}
+
+.invitation.show-text .heart-title {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: .7s;
+}
+
+.invitation.show-text .heart-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 1s;
+}
+
+.invitation.show-text .open-button {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 1.3s;
+}
+
+/* =========================================
+   НАЖАТИЕ — ШТОРЫ УХОДЯТ ВВЕРХ
+   ========================================= */
+
+.invitation.opened .curtain-left,
+.invitation.opened .curtain-right {
+  transform: translateY(-110%);
+}
+
+.invitation.opened .curtain-top {
+  opacity: 0;
+}
+
+.invitation.opened .projection {
+  opacity: 0;
+  transform: scale(1.08);
+
+  transition:
+    opacity 1.2s ease,
+    transform 1.5s ease;
+}
+
+/* =========================================
+   ПУСТОЙ ЭКРАН
+   ========================================= */
+
+.invitation.finished .background {
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+.invitation.finished .curtains {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.invitation.finished {
+  background: #fff;
+}
+
+/* =========================================
+   АДАПТАЦИЯ
+   ========================================= */
+
+@media (max-width: 600px) {
+  .heart-light {
+    width: min(94vw, 480px);
+  }
+
+  .heart-content {
+    width: 75%;
+    padding-top: 5%;
+  }
+
+  .eyebrow {
+    margin-bottom: 12px;
+    font-size: 7px;
+    letter-spacing: .28em;
+  }
+
+  .heart-title {
+    font-size: clamp(28px, 8vw, 44px);
+  }
+
+  .heart-subtitle {
+    margin-top: 12px;
+    font-size: 19px;
+  }
+
+  .open-button {
+    margin-top: 24px;
+    padding: 13px 18px;
+
+    font-size: 8px;
+    letter-spacing: .15em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <main class="invitation" id="invitation">
+<main class="invitation" id="invitation">
 
-    <!-- Фоновое изображение -->
+  <!-- ТВОЁ ФОТО -->
+  <div class="background"></div>
 
-    <div class="scene-bg"></div>
+  <!-- СВЕТОВАЯ ПРОЕКЦИЯ СЕРДЦА -->
+  <section class="projection" aria-label="Свадебное приглашение">
 
-    <!-- Затемнение -->
+    <div class="heart-light">
 
-    <div class="scene-vignette"></div>
+      <div class="heart-beam"></div>
 
-    <!-- Сердце -->
+      <!--
+        SVG используется только для формы сердца.
+        Само изображение фона не вырезается.
+      -->
 
-    <div class="heart-stage">
+      <svg
+        class="heart-svg"
+        viewBox="0 0 500 460"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
 
-      <div class="heart-glow"></div>
+        <defs>
+          <linearGradient id="heartGradient"
+            x1="0%" y1="0%"
+            x2="100%" y2="100%">
 
-      <div class="heart"></div>
+            <stop offset="0%" stop-color="#ffb5b5"
+              stop-opacity=".16"/>
+
+            <stop offset="50%" stop-color="#ff334e"
+              stop-opacity=".12"/>
+
+            <stop offset="100%" stop-color="#ff8b9b"
+              stop-opacity=".22"/>
+
+          </linearGradient>
+        </defs>
+
+        <path
+          class="heart-inner"
+          d="
+            M250 430
+            C220 402 30 270 30 155
+            C30 70 95 20 165 20
+            C207 20 238 44 250 83
+            C262 44 293 20 335 20
+            C405 20 470 70 470 155
+            C470 270 280 402 250 430 Z
+          "
+        />
+
+        <path
+          class="heart-outline"
+          d="
+            M250 430
+            C220 402 30 270 30 155
+            C30 70 95 20 165 20
+            C207 20 238 44 250 83
+            C262 44 293 20 335 20
+            C405 20 470 70 470 155
+            C470 270 280 402 250 430 Z
+          "
+        />
+
+      </svg>
+
+      <!-- НАДПИСЬ ВНУТРИ СЕРДЦА -->
+
+      <div class="heart-content">
+
+        <div class="eyebrow">
+          Wedding invitation
+        </div>
+
+        <h1 class="heart-title">
+          Вы получили<br>
+          приглашение
+        </h1>
+
+        <div class="heart-subtitle">
+          на нашу свадьбу
+        </div>
+
+        <button
+          class="open-button"
+          id="openButton"
+          type="button"
+        >
+          Нажмите, чтобы открыть
+        </button>
+
+      </div>
 
     </div>
 
-    <!-- Текст приглашения -->
+  </section>
 
-    <div class="invitation-text">
+  <!-- КРАСНЫЕ ШТОРЫ -->
+  <div class="curtains" id="curtains">
 
-      <div class="invitation-caption">
-        Wedding invitation
-      </div>
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+    <div class="curtain-top"></div>
 
-      <h1 class="invitation-title">
-        Приглашение
-      </h1>
+  </div>
 
-      <div class="invitation-names">
-        Анна & Михаил
-      </div>
+</main>
 
-      <div class="invitation-date">
-        20 · 06 · 2027
-      </div>
+<script>
+const invitation = document.getElementById("invitation");
+const openButton = document.getElementById("openButton");
 
-    </div>
+/*
+  Время появления элементов.
+  Все значения указаны в миллисекундах.
+*/
 
-    <!-- Шторы -->
+const timing = {
+  heart: 500,
+  text: 1800,
+  finish: 3500
+};
 
-    <div class="curtains" id="curtains">
+/* =========================================
+   ПОЯВЛЕНИЕ СЕРДЦА
+   ========================================= */
 
-      <div class="curtain curtain-left"></div>
+window.addEventListener("load", () => {
 
-      <div class="curtain curtain-right"></div>
+  setTimeout(() => {
+    invitation.classList.add("show-projection");
+  }, timing.heart);
 
-      <div class="curtain-top"></div>
+  setTimeout(() => {
+    invitation.classList.add("show-text");
+  }, timing.text);
 
-    </div>
+});
 
-  </main>
+/* =========================================
+   ОТКРЫТИЕ ПРИГЛАШЕНИЯ
+   ========================================= */
 
-  <script>
-    /* =========================================
-       АНИМАЦИЯ ПРИГЛАШЕНИЯ
-       ========================================= */
+let isOpened = false;
 
-    const invitation = document.getElementById("invitation");
+openButton.addEventListener("click", () => {
 
-    /*
-      Настройки времени в миллисекундах.
+  if (isOpened) return;
 
-      Изменяй значения, чтобы регулировать
-      скорость появления и длительность сцен.
-    */
+  isOpened = true;
 
-    const timing = {
-      start: 500,
-      heart: 1000,
-      text: 2600,
-      curtains: 8500,
-      finish: 12000
-    };
+  // Сердце и надпись растворяются
 
-    function startInvitation() {
+  invitation.classList.add("opened");
 
-      // 1. Появляется сердце
+  // Шторы уходят вверх,
+  // открывая пустой белый экран
 
-      setTimeout(() => {
-        invitation.classList.add("show-heart");
-      }, timing.heart);
+  setTimeout(() => {
+    invitation.classList.add("finished");
+  }, timing.finish);
 
-      // 2. Появляется текст
+});
+</script>
 
-      setTimeout(() => {
-        invitation.classList.add("show-text");
-      }, timing.text);
+</body>
+</html>
 
-      // 3. Шторы уходят вверх
-
-      setTimeout(() => {
-        invitation.classList.add("open-curtains");
-      }, timing.curtains);
-
-      // 4. Открывается чистый экран
-
-      setTimeout(() => {
-        invitation.classList.add("finish");
-      }, timing.finish);
-
-    }
-
-    // Запуск после загрузки страницы
-
-    window.addEventListener("load", () => {
-      setTimeout(startInvitation, timing.start);
-    });
-
-  </script>
 
 </body>
 </html>
