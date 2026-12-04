@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#160808">
+  <meta name="theme-color" content="#180509">
   <title>Вы получили приглашение</title>
 
   <style>
@@ -28,7 +28,7 @@
     }
 
     body {
-      background: #160808;
+      background: #180509;
       font-family: "Classica Two", Georgia, serif;
     }
 
@@ -48,7 +48,7 @@
       background-repeat: no-repeat;
     }
 
-    /* Затемнение краёв, как у сценического света */
+    /* Лёгкое затемнение, чтобы световое сердце и текст были заметны */
     .scene::before {
       content: "";
       position: absolute;
@@ -56,28 +56,23 @@
       z-index: -1;
       background:
         radial-gradient(
-          ellipse at 50% 48%,
-          rgba(20, 4, 5, 0.02) 0%,
-          rgba(18, 3, 4, 0.12) 38%,
-          rgba(12, 2, 3, 0.52) 100%
+          ellipse at center,
+          rgba(20, 2, 7, 0.02) 0%,
+          rgba(18, 2, 6, 0.18) 58%,
+          rgba(10, 1, 4, 0.42) 100%
         ),
-        linear-gradient(
-          180deg,
-          rgba(12, 2, 3, 0.22) 0%,
-          rgba(12, 2, 3, 0.08) 48%,
-          rgba(10, 2, 3, 0.36) 100%
-        );
+        rgba(20, 0, 5, 0.12);
     }
 
     .projection {
       position: relative;
       display: grid;
       place-items: center;
-      width: min(94vw, 760px);
+      width: min(96vw, 820px);
       aspect-ratio: 1 / 1;
       opacity: 0;
       transform: scale(0.94);
-      animation: projectionAppear 2.4s ease-out 0.3s forwards;
+      animation: projectionAppear 2s ease-out 0.2s forwards;
     }
 
     .heart-light {
@@ -89,20 +84,20 @@
       pointer-events: none;
     }
 
-    /* Большое рассеянное свечение без обводки */
+    /* Большое рассеянное розовое свечение */
     .heart-haze {
-      fill: #fff0dd;
+      fill: #ff6fa7;
       opacity: 0;
       filter: blur(35px);
-      animation: hazeAppear 3s ease-out 0.55s forwards;
+      animation: hazeAppear 2.8s ease-out 0.45s forwards;
     }
 
-    /* Свет внутри формы сердца */
+    /* Мягкая световая заливка без обводки */
     .heart-core {
-      fill: url(#heartGlow);
+      fill: url(#pinkGlow);
       opacity: 0;
-      filter: blur(8px);
-      animation: heartAppear 2.8s ease-out 0.65s forwards;
+      filter: blur(19px);
+      animation: heartAppear 2.8s ease-out 0.55s forwards;
     }
 
     .title {
@@ -112,20 +107,23 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      width: 70%;
+      width: 82%;
       margin-top: -1%;
-      color: #fff8ef;
+
+      color: #fff7fb;
       text-align: center;
       font-family: "Classica Two", Georgia, serif;
-      font-size: clamp(25px, 5.2vw, 43px);
+      font-size: clamp(32px, 6.8vw, 60px);
       font-weight: normal;
-      line-height: 1.18;
+      line-height: 1.12;
+
       text-shadow:
-        0 0 8px rgba(255, 246, 232, 0.6),
-        0 0 22px rgba(255, 235, 211, 0.35);
+        0 0 8px rgba(255, 255, 255, 0.7),
+        0 0 22px rgba(255, 205, 225, 0.42);
+
       opacity: 0;
-      transform: translateY(9px);
-      animation: textAppear 1.8s ease-out 2.1s forwards;
+      transform: translateY(8px);
+      animation: textAppear 1.5s ease-out 2s forwards;
     }
 
     .title span {
@@ -153,7 +151,7 @@
         transform: scale(0.88);
       }
       to {
-        opacity: 0.72;
+        opacity: 0.78;
         transform: scale(1);
       }
     }
@@ -163,17 +161,17 @@
         opacity: 0;
       }
       45% {
-        opacity: 0.2;
+        opacity: 0.22;
       }
       100% {
-        opacity: 0.78;
+        opacity: 0.62;
       }
     }
 
     @keyframes textAppear {
       from {
         opacity: 0;
-        transform: translateY(9px);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
@@ -183,12 +181,12 @@
 
     @media (max-width: 600px) {
       .projection {
-        width: 100vw;
+        width: 108vw;
       }
 
       .title {
-        width: 72%;
-        font-size: clamp(21px, 5.3vw, 32px);
+        width: 84%;
+        font-size: clamp(25px, 6.2vw, 39px);
       }
 
       .heart-haze {
@@ -196,7 +194,7 @@
       }
 
       .heart-core {
-        filter: blur(6px);
+        filter: blur(14px);
       }
     }
 
@@ -215,7 +213,7 @@
 
 <body>
   <main class="scene">
-    <div class="projection" aria-label="Световое сердце с приглашением">
+    <div class="projection" aria-label="Розовое световое сердце с приглашением">
 
       <svg
         class="heart-light"
@@ -224,11 +222,11 @@
         aria-hidden="true"
       >
         <defs>
-          <radialGradient id="heartGlow" cx="50%" cy="42%" r="65%">
-            <stop offset="0%" stop-color="#fff8ed" stop-opacity="0.82"/>
-            <stop offset="38%" stop-color="#fff0dc" stop-opacity="0.58"/>
-            <stop offset="68%" stop-color="#ffe4c5" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="#ffe4c5" stop-opacity="0"/>
+          <radialGradient id="pinkGlow" cx="50%" cy="43%" r="66%">
+            <stop offset="0%" stop-color="#ffb6d0" stop-opacity="0.88"/>
+            <stop offset="38%" stop-color="#ff91b9" stop-opacity="0.72"/>
+            <stop offset="70%" stop-color="#ff6fa7" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#ff6fa7" stop-opacity="0"/>
           </radialGradient>
         </defs>
 
