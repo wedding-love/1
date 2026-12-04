@@ -17,6 +17,8 @@
       font-display: swap;
     }
 
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&display=swap');
+
     * {
       box-sizing: border-box;
     }
@@ -73,9 +75,9 @@
       background:
         linear-gradient(
           180deg,
-          rgba(10, 0, 3, 0.48) 0%,
-          rgba(10, 0, 3, 0.42) 45%,
-          rgba(10, 0, 3, 0.58) 100%
+          rgba(10, 0, 3, 0.62) 0%,
+          rgba(10, 0, 3, 0.55) 50%,
+          rgba(10, 0, 3, 0.68) 100%
         );
 
       opacity: 0;
@@ -127,7 +129,6 @@
 
       width: min(86vw, 580px);
       max-width: 100%;
-      max-height: 100%;
 
       aspect-ratio: 500 / 460;
 
@@ -140,7 +141,7 @@
       animation: heartBreath 6s ease-in-out infinite;
     }
 
-    /* Световой ореол */
+    /* Внешний ореол */
 
     .heart-halo {
       position: absolute;
@@ -149,9 +150,9 @@
       background:
         radial-gradient(
           ellipse at 50% 45%,
-          rgba(255, 35, 65, 0.24) 0%,
-          rgba(255, 30, 55, 0.15) 35%,
-          rgba(220, 10, 40, 0.07) 58%,
+          rgba(255, 25, 55, 0.38) 0%,
+          rgba(255, 20, 50, 0.24) 35%,
+          rgba(220, 0, 35, 0.12) 58%,
           transparent 75%
         );
 
@@ -165,7 +166,7 @@
         transform 4s ease;
     }
 
-    /* Основное свечение */
+    /* Основное свечение сердца */
 
     .heart-light {
       position: absolute;
@@ -174,15 +175,15 @@
       background:
         radial-gradient(
           ellipse at 50% 43%,
-          rgba(255, 235, 220, 0.32) 0%,
-          rgba(255, 170, 170, 0.26) 15%,
-          rgba(255, 80, 105, 0.22) 32%,
-          rgba(255, 30, 60, 0.16) 48%,
-          rgba(210, 0, 35, 0.08) 62%,
+          rgba(255, 245, 230, 0.42) 0%,
+          rgba(255, 190, 185, 0.34) 15%,
+          rgba(255, 100, 125, 0.32) 30%,
+          rgba(255, 35, 65, 0.25) 45%,
+          rgba(220, 0, 40, 0.12) 60%,
           transparent 75%
         );
 
-      filter: blur(25px);
+      filter: blur(24px);
 
       opacity: 0;
       transform: scale(0.65);
@@ -192,7 +193,7 @@
         transform 4s cubic-bezier(.2, .8, .2, 1);
     }
 
-    /* Светлая середина сердца */
+    /* Светлая середина */
 
     .heart-center {
       position: absolute;
@@ -201,8 +202,8 @@
       background:
         radial-gradient(
           ellipse at center,
-          rgba(255, 235, 220, 0.13) 0%,
-          rgba(255, 170, 175, 0.08) 35%,
+          rgba(255, 245, 230, 0.2) 0%,
+          rgba(255, 190, 185, 0.14) 35%,
           transparent 72%
         );
 
@@ -213,7 +214,7 @@
     }
 
     /* =====================================
-       РАЗМЫТАЯ ФОРМА СЕРДЦА
+       ФОРМА СЕРДЦА
        ===================================== */
 
     .heart-shape {
@@ -223,7 +224,7 @@
       width: 100%;
       height: 100%;
 
-      filter: blur(16px);
+      filter: blur(13px);
 
       opacity: 0;
       transform: scale(0.82);
@@ -237,7 +238,7 @@
       fill: url(#heartGradient);
     }
 
-    /* Появление светового сердца */
+    /* Появление сердца */
 
     .projection.visible .heart-halo {
       opacity: 1;
@@ -266,45 +267,50 @@
       position: relative;
       z-index: 3;
 
-      width: 68%;
+      width: 72%;
       max-width: 100%;
 
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
 
       text-align: center;
-
-      padding: 0;
     }
 
+    /* Общий стиль обеих строк */
+
     .title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
       width: 100%;
       max-width: 100%;
 
       margin: 0;
+      padding: 0;
 
-      font-family: "Great Vibes", cursive;
-      font-size: clamp(30px, 6.4vw, 70px);
+      font-family: "Great Vibes", "Cormorant Garamond", serif;
+      font-size: clamp(30px, 6.4vw, 68px);
       font-weight: normal;
-      line-height: 1.15;
+      line-height: 1.2;
 
       color: #fffaf3;
 
-      overflow-wrap: normal;
-      word-break: normal;
+      text-align: center;
+      text-wrap: nowrap;
 
       text-shadow:
-        0 0 8px rgba(255, 245, 230, 0.75),
-        0 0 20px rgba(255, 160, 170, 0.7),
-        0 0 40px rgba(255, 50, 80, 0.5);
+        0 0 8px rgba(255, 245, 230, 0.85),
+        0 0 20px rgba(255, 160, 170, 0.75),
+        0 0 40px rgba(255, 50, 80, 0.65);
 
       opacity: 0;
-      filter: blur(14px);
+      filter: blur(12px);
 
-      transform:
-        translateY(25px)
-        scale(0.96);
+      transform: translateY(20px);
 
       transition:
         opacity 2s ease,
@@ -312,46 +318,31 @@
         transform 2.5s cubic-bezier(.2, .8, .2, 1);
     }
 
-    /* Буквы появляются по очереди */
+    /* Каждая строка имеет собственную ширину */
 
-    .title span {
-      display: inline-block;
+    .title-line {
+      display: block;
 
-      opacity: 0;
-      filter: blur(10px);
+      width: 100%;
+      max-width: 100%;
 
-      transform:
-        translateY(25px)
-        rotateX(-35deg);
-
-      transition:
-        opacity 1s ease,
-        filter 1.2s ease,
-        transform 1.3s cubic-bezier(.2, .8, .2, 1);
+      white-space: nowrap;
+      text-align: center;
     }
 
-    .title span.space {
-      width: 0.22em;
+    /* Вторая строка чуть меньше,
+       чтобы точно помещалась в сердце */
+
+    .title-line:last-child {
+      font-size: 0.86em;
     }
 
-    /* Проявление надписи */
+    /* Появление текста */
 
     .projection.text-visible .title {
       opacity: 1;
       filter: blur(0);
-
-      transform:
-        translateY(0)
-        scale(1);
-    }
-
-    .projection.text-visible .title span {
-      opacity: 1;
-      filter: blur(0);
-
-      transform:
-        translateY(0)
-        rotateX(0);
+      transform: translateY(0);
     }
 
     /* =====================================
@@ -384,12 +375,16 @@
       }
 
       .heart-content {
-        width: 67%;
+        width: 70%;
       }
 
       .title {
         font-size: clamp(27px, 7.8vw, 44px);
-        line-height: 1.2;
+        line-height: 1.25;
+      }
+
+      .title-line:last-child {
+        font-size: 0.84em;
       }
 
       .heart-light {
@@ -397,7 +392,7 @@
       }
 
       .heart-shape {
-        filter: blur(12px);
+        filter: blur(10px);
       }
 
       .heart-halo {
@@ -417,12 +412,15 @@
       }
 
       .heart-content {
-        width: 65%;
+        width: 69%;
       }
 
       .title {
-        font-size: clamp(24px, 7.5vw, 30px);
-        line-height: 1.25;
+        font-size: 25px;
+      }
+
+      .title-line:last-child {
+        font-size: 21px;
       }
     }
 
@@ -437,8 +435,11 @@
       }
 
       .title {
-        font-size: clamp(24px, 6vh, 42px);
         font-size: clamp(24px, 6dvh, 42px);
+      }
+
+      .title-line:last-child {
+        font-size: 0.84em;
       }
     }
 
@@ -446,11 +447,15 @@
 
     @media (max-width: 320px) {
       .heart-content {
-        width: 63%;
+        width: 67%;
       }
 
       .title {
-        font-size: 23px;
+        font-size: 22px;
+      }
+
+      .title-line:last-child {
+        font-size: 19px;
       }
     }
 
@@ -513,20 +518,20 @@
           >
             <stop
               offset="0%"
-              stop-color="#ffe9df"
-              stop-opacity="0.35"
+              stop-color="#fff0e5"
+              stop-opacity="0.5"
             />
 
             <stop
               offset="30%"
               stop-color="#ff9aa8"
-              stop-opacity="0.28"
+              stop-opacity="0.4"
             />
 
             <stop
               offset="65%"
               stop-color="#ff405f"
-              stop-opacity="0.18"
+              stop-opacity="0.25"
             />
 
             <stop
@@ -551,13 +556,13 @@
 
       </svg>
 
-      <!-- НАДПИСЬ -->
+      <!-- ТЕКСТ -->
 
       <div class="heart-content">
 
         <h1 class="title" id="title">
-          Вы получили<br>
-          приглашение
+          <span class="title-line">Вы получили</span>
+          <span class="title-line">приглашение</span>
         </h1>
 
       </div>
@@ -571,25 +576,6 @@
 <script>
 const invitation = document.getElementById("invitation");
 const projection = document.getElementById("projection");
-const title = document.getElementById("title");
-
-/* =====================================
-   ПОЯВЛЕНИЕ ТЕКСТА ПО БУКВАМ
-   ===================================== */
-
-function splitText(element) {
-  const lines = element.innerHTML.split("<br>");
-
-  element.innerHTML = lines.map(line => {
-    return [...line].map(char => {
-      if (char === " ") {
-        return '<span class="space">&nbsp;</span>';
-      }
-
-      return `<span>${char}</span>`;
-    }).join("");
-  }).join("<br>");
-}
 
 /* =====================================
    ЗАПУСК АНИМАЦИИ
@@ -597,31 +583,22 @@ function splitText(element) {
 
 window.addEventListener("load", () => {
 
-  splitText(title);
-
-  // Затемнение фона
+  // Фон постепенно затемняется
 
   setTimeout(() => {
     invitation.classList.add("started");
   }, 300);
 
-  // Появление сердца
+  // Появляется световое сердце
 
   setTimeout(() => {
     projection.classList.add("visible");
   }, 600);
 
-  // Появление текста
+  // Появляется текст
 
   setTimeout(() => {
     projection.classList.add("text-visible");
-
-    const letters = title.querySelectorAll("span");
-
-    letters.forEach((letter, index) => {
-      letter.style.transitionDelay = `${index * 0.055}s`;
-    });
-
   }, 2400);
 
 });
