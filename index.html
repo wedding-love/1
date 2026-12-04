@@ -6,25 +6,16 @@
   <meta name="theme-color" content="#180509">
   <title>Приглашение</title>
 
-  <!-- Подключаем элегантный шрифт Cinzel для имен -->
+  <!-- Подключаем элегантные шрифты -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Forum&display=swap" rel="stylesheet">
 
   <style>
-    /* ОСНОВНОЙ ШРИФТ (для 1 страницы) */
+    /* ШРИФТЫ */
     @font-face {
       font-family: "Sloop ScriptOne";
       src: url("Sloop-ScriptOne.ttf") format("truetype");
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    /* ДОПОЛНИТЕЛЬНЫЙ ШРИФТ (для подсказки) */
-    @font-face {
-      font-family: "Forum";
-      src: url("Forum-Regular.ttf") format("truetype");
       font-weight: normal;
       font-style: normal;
       font-display: swap;
@@ -36,40 +27,45 @@
       padding: 0;
     }
 
+    /* По умолчанию скролл заблокирован, пока штора не откроется */
     html, body {
       width: 100%;
-      height: 100%;
+      margin: 0;
+      padding: 0;
       overflow: hidden;
       background-color: #180509;
+      scroll-behavior: smooth;
     }
 
-    /* Общие стили для страниц */
-    .page {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      /* Медленная и плавная анимация шторки (4 секунды) */
-      transition: transform 4s cubic-bezier(0.77, 0, 0.175, 1);
-      will-change: transform;
+    /* Класс, который включает скролл после открытия шторы */
+    body.scrollable {
+      overflow-y: auto;
+      overflow-x: hidden;
     }
 
     /* =========================================
-       СТРАНИЦА 1 (Фон и приглашение ПО ЦЕНТРУ)
+       СТРАНИЦА 1 (Штора)
        ========================================= */
     .page-1 {
-      z-index: 2;
+      position: fixed; /* Фиксируем, чтобы она уезжала поверх всего */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 50;
       cursor: pointer;
       background-image: url("image 77.jpeg");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       
-      justify-content: center; 
+      /* Медленная и плавная анимация шторки (4 секунды) */
+      transition: transform 4s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
     }
 
     .page-1::before {
@@ -112,9 +108,7 @@
       line-height: 1.2;
       white-space: nowrap;
       padding: 0 10px;
-      text-shadow:
-        0 0 10px rgba(255, 255, 255, 0.8),
-        0 0 25px rgba(255, 205, 225, 0.5);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 205, 225, 0.5);
     }
 
     .hint {
@@ -133,18 +127,24 @@
     }
 
     /* =========================================
-       СТРАНИЦА 2 (Имена и дата ВВЕРХУ)
+       СТРАНИЦА 2 (Имена)
        ========================================= */
     .page-2 {
-      z-index: 1;
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start; 
+      padding-top: 12vh; 
+      
+      /* Убедитесь, что файл называется portrait.png */
       background-image: url("portrait.png"); 
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
-      isolation: isolate; 
-      
-      justify-content: flex-start; 
-      padding-top: 12vh; 
+      isolation: isolate;
     }
 
     .page-2::before {
@@ -155,7 +155,6 @@
       z-index: -1; 
     }
 
-    /* Контейнер для имен */
     .invitation-content {
       position: relative;
       z-index: 1;
@@ -165,12 +164,9 @@
       justify-content: center;
       width: 100%;
       color: #e8dccc; 
-      
-      /* ВАЖНО ДЛЯ 3D-ЭФФЕКТА */
       perspective: 1000px; 
     }
 
-    /* Раскладка имен */
     .names-layout {
       display: flex;
       align-items: center; 
@@ -185,7 +181,6 @@
       align-items: center;
     }
 
-    /* Большие буквы */
     .big-letter {
       font-family: 'Cinzel', serif;
       font-size: clamp(70px, 10vw, 130px);
@@ -195,7 +190,6 @@
       white-space: nowrap;
     }
 
-    /* Текст имен */
     .name-text {
       font-family: 'Cinzel', serif;
       font-size: clamp(20px, 3vw, 36px);
@@ -204,7 +198,6 @@
       white-space: nowrap;
     }
 
-    /* Амперсанд & */
     .ampersand {
       font-family: 'Cinzel', serif;
       font-size: clamp(36px, 5vw, 70px);
@@ -213,7 +206,6 @@
       white-space: nowrap;
     }
 
-    /* Дата */
     .date-text {
       font-family: 'Cinzel', serif;
       font-size: clamp(16px, 2vw, 24px);
@@ -223,9 +215,7 @@
       white-space: nowrap;
     }
 
-    /* =========================================
-       АНИМАЦИЯ БУКВ (3D ВРАЩЕНИЕ)
-       ========================================= */
+    /* 3D Анимация букв */
     .char {
       display: inline-block;
       opacity: 0;
@@ -239,48 +229,145 @@
     }
 
     @keyframes tumbleIn {
-      0% {
-        opacity: 0;
-        transform: translateY(40px) rotateY(180deg) rotateX(45deg) scale(0.5);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) rotateY(0deg) rotateX(0deg) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(40px) rotateY(180deg) rotateX(45deg) scale(0.5); }
+      100% { opacity: 1; transform: translateY(0) rotateY(0deg) rotateX(0deg) scale(1); }
+    }
+
+    /* =========================================
+       СТРАНИЦА 3 (Белый фон, Текст, Фото)
+       ========================================= */
+    .page-3 {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #fcfbf9; 
+      color: #1a1a1a;
+      display: flex;
+      flex-direction: row; 
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      gap: 40px;
+    }
+
+    .text-side {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      max-width: 600px;
+    }
+
+    .title-3 {
+      font-family: "Sloop ScriptOne", cursive;
+      font-size: clamp(40px, 6vw, 80px);
+      color: #4a0e1c; 
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .subtitle-3 {
+      font-family: 'Forum', serif;
+      font-size: clamp(18px, 2.5vw, 28px);
+      line-height: 1.6;
+      color: #333;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .date-large-3 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(36px, 5vw, 70px); 
+      font-weight: 600;
+      color: #4a0e1c;
+      letter-spacing: 0.1em;
+      border-top: 2px solid #4a0e1c;
+      border-bottom: 2px solid #4a0e1c;
+      padding: 15px 0;
+      margin-top: 20px;
+    }
+
+    /* Анимация появления для текста */
+    .fade-up-element {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .page-3.active .fade-up-element {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .page-3.active .fade-up-element:nth-child(1) { transition-delay: 0.2s; }
+    .page-3.active .fade-up-element:nth-child(2) { transition-delay: 0.5s; }
+    .page-3.active .fade-up-element:nth-child(3) { transition-delay: 0.8s; }
+
+    /* Фото */
+    .image-side {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .glamour-image {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      
+      opacity: 0;
+      transform: translateX(150px) rotate(15deg) scale(0.7);
+      transition: all 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      filter: drop-shadow(0 20px 30px rgba(74, 14, 28, 0.2));
+    }
+
+    .page-3.active .glamour-image {
+      opacity: 1;
+      transform: translateX(0) rotate(0deg) scale(1);
+      animation: floatImage 4s ease-in-out infinite alternate 1.5s; 
+    }
+
+    @keyframes floatImage {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-15px) rotate(2deg); }
     }
 
     /* =========================================
        АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ
        ========================================= */
-    @media (max-width: 600px) {
+    @media (max-width: 768px) {
       .page-2 {
         padding-top: 8vh;
       }
-      .title {
-        font-size: clamp(28px, 8vw, 46px);
-      }
-      .hint {
-        font-size: clamp(11px, 3vw, 14px);
+      
+      .page-3 {
+        flex-direction: column;
+        padding-top: 10vh;
+        padding-bottom: 10vh;
+        gap: 20px;
       }
       
-      .big-letter {
-        font-size: clamp(60px, 15vw, 90px);
-        margin-bottom: 8px;
+      .text-side {
+        align-items: center;
+        text-align: center;
+        margin-bottom: 30px;
       }
-      .name-text {
-        font-size: clamp(16px, 4.5vw, 24px);
-        letter-spacing: 0.1em;
+
+      .title-3 { font-size: clamp(32px, 8vw, 50px); }
+      .subtitle-3 { font-size: clamp(14px, 4vw, 18px); }
+      .date-large-3 { font-size: clamp(28px, 8vw, 45px); }
+
+      .image-side {
+        width: 100%;
       }
-      .ampersand {
-        font-size: clamp(30px, 8vw, 50px);
-        padding-bottom: 5px;
-      }
-      .names-layout {
-        gap: 4vw;
-      }
-      .date-text {
-        margin-top: 15px;
-        letter-spacing: 0.3em;
+      
+      .glamour-image {
+        max-height: 50vh;
+        transform: translateX(100px) rotate(15deg) scale(0.7);
       }
     }
   </style>
@@ -288,93 +375,114 @@
 
 <body>
 
-  <!-- ПЕРВАЯ СТРАНИЦА (Текст по центру) -->
-  <div class="page page-1" id="page1">
+  <!-- СТРАНИЦА 1 (Штора) -->
+  <div class="page-1" id="page1">
     <div class="content">
       <div class="title">Вы получили приглашение</div>
       <div class="hint">Нажмите, чтобы открыть</div>
     </div>
   </div>
 
-  <!-- ВТОРАЯ СТРАНИЦА (Имена вверху) -->
-  <div class="page page-2" id="page2">
+  <!-- СТРАНИЦА 2 (Имена) -->
+  <div class="page-2" id="page2">
     <div class="invitation-content">
-      
       <div class="names-layout">
-        <!-- Левая часть (Имя невесты) -->
         <div class="name-column">
           <div class="big-letter" data-text="A">A</div>
-          <div class="name-text" data-text="ANNA">ANNA</div> <!-- ЗДЕСЬ МЕНЯЕТЕ ИМЯ -->
+          <div class="name-text" data-text="ANNA">ANNA</div>
         </div>
-
-        <!-- Центр (&) -->
         <div class="ampersand" data-text="&amp;">&amp;</div>
-
-        <!-- Правая часть (Имя жениха) -->
         <div class="name-column">
           <div class="big-letter" data-text="D">D</div>
-          <div class="name-text" data-text="DMITRY">DMITRY</div> <!-- ЗДЕСЬ МЕНЯЕТЕ ИМЯ -->
+          <div class="name-text" data-text="DMITRY">DMITRY</div>
         </div>
       </div>
-
-      <!-- Дата -->
       <div class="date-text" data-text="01 . 12 . 2026">01 . 12 . 2026</div>
-      
     </div>
+  </div>
+
+  <!-- СТРАНИЦА 3 (Белая, с текстом и фото) -->
+  <div class="page-3" id="page3">
+    
+    <!-- Левая часть (Текст) -->
+    <div class="text-side">
+      <div class="title-3 fade-up-element">Приглашение</div>
+      <div class="subtitle-3 fade-up-element">Дорогие друзья!<br>С радостью приглашаем вас разделить с нами радость нашего праздника.</div>
+      <div class="date-large-3 fade-up-element">01.12.2026</div>
+    </div>
+
+    <!-- Правая часть (Фото) -->
+    <div class="image-side">
+      <!-- Убедитесь, что картинка лежит в той же папке -->
+      <img src="Гламурная рука с шампанским и вишней-Photoroom.png" alt="Шампанское" class="glamour-image">
+    </div>
+
   </div>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       
-      // 1. Подготавливаем текст: разбиваем на буквы
+      // === 1. ПОДГОТОВКА ТЕКСТА (СТРАНИЦА 2) ===
       const textElements = document.querySelectorAll('.big-letter, .name-text, .ampersand, .date-text');
       let globalCharIndex = 0;
 
       textElements.forEach(el => {
         const text = el.getAttribute('data-text');
         if (!text) return;
-        
         el.innerHTML = ''; 
-        
         const chars = text.split('');
         chars.forEach((char) => {
           const span = document.createElement('span');
           span.textContent = char === ' ' ? '\u00A0' : char; 
           span.classList.add('char');
-          
-          // Каскадная задержка для каждой буквы
           span.style.animationDelay = `${globalCharIndex * 0.08}s`;
           globalCharIndex++;
-          
           el.appendChild(span);
         });
       });
 
+      // === 2. ЛОГИКА ОТКРЫТИЯ ШТОРЫ ===
       const page1 = document.getElementById('page1');
-      let isOpened = false;
-
-      // 2. Клик по первой странице
+      
       page1.addEventListener('click', () => {
-        if (isOpened) return;
-        isOpened = true;
         page1.classList.add('opened');
       });
 
-      // 3. Отслеживаем момент, когда шторка ПОЛНОСТЬЮ уехала вверх
+      // Когда шторка полностью уехала вверх
       page1.addEventListener('transitionend', (e) => {
-        // Проверяем, что закончилась именно анимация движения шторки (transform)
         if (e.propertyName === 'transform') {
+          // Включаем скролл для страницы
+          document.body.classList.add('scrollable');
           
-          // Даем небольшую паузу (0.3 сек), чтобы глаз увидел чистый фон,
-          // и только потом запускаем 3D-полет букв.
+          // Убираем штору, чтобы она не мешала (опционально)
+          page1.style.display = 'none'; 
+          
+          // Запускаем анимацию букв на 2 странице
           setTimeout(() => {
             document.querySelectorAll('.char').forEach(char => {
               char.classList.add('animate');
             });
           }, 300); 
-          
         }
       });
+
+      // === 3. АНИМАЦИЯ ПРИ СКРОЛЛЕ (СТРАНИЦА 3) ===
+      const page3 = document.getElementById('page3');
+      
+      // Используем IntersectionObserver, чтобы поймать момент, когда страница 3 появляется на экране
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Добавляем класс active, который запускает CSS-анимации текста и фото
+            entry.target.classList.add('active');
+            // Отключаем наблюдение, чтобы анимация не сбрасывалась при скролле туда-сюда
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 }); // Срабатывает, когда страница видна на 30%
+
+      observer.observe(page3);
+
     });
   </script>
 
