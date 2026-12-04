@@ -10,12 +10,16 @@
   <!-- Шрифты -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Forum&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Forum&display=swap"
+        rel="stylesheet">
 
   <style>
+
     /* =========================================
        ШРИФТЫ
     ========================================= */
+
     @font-face {
       font-family: "Sloop ScriptOne";
       src: url("Sloop-ScriptOne.ttf") format("truetype");
@@ -27,13 +31,15 @@
     /* =========================================
        ОСНОВНЫЕ НАСТРОЙКИ
     ========================================= */
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       min-height: 100%;
       overflow-x: hidden;
@@ -41,7 +47,6 @@
       background-color: #180509;
     }
 
-    /* Включаем скролл только после открытия */
     html.scrollable,
     body.scrollable {
       overflow-x: hidden;
@@ -55,40 +60,50 @@
     }
 
     /* =========================================
-       ШТОРА — ПЕРВЫЙ ЭКРАН
+       ШТОРА
     ========================================= */
+
     .curtain {
       position: fixed;
       top: 0;
       left: 0;
+
       width: 100%;
       height: 100vh;
       height: 100dvh;
+
       z-index: 100;
       cursor: pointer;
+
       background-image: url("image 77.jpeg");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
+
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+
       transition: transform 4s cubic-bezier(0.77, 0, 0.175, 1);
       will-change: transform;
     }
 
     .curtain::before {
       content: "";
+
       position: absolute;
       inset: 0;
-      background: radial-gradient(
+
+      background:
+        radial-gradient(
           ellipse at center,
           rgba(20, 2, 7, 0.05) 0%,
           rgba(18, 2, 6, 0.3) 60%,
           rgba(10, 1, 4, 0.6) 100%
         ),
         rgba(20, 0, 5, 0.2);
+
       z-index: 0;
       pointer-events: none;
     }
@@ -101,12 +116,15 @@
     .content {
       position: relative;
       z-index: 1;
+
       text-align: center;
       padding: 20px;
+
       display: flex;
       flex-direction: column;
       gap: 20px;
       align-items: center;
+
       transition: opacity 0.8s ease;
     }
 
@@ -117,68 +135,95 @@
     .title {
       font-family: "Sloop ScriptOne", cursive;
       color: #fff7fb;
+
       font-size: clamp(28px, 5.5vw, 72px);
       font-weight: normal;
       line-height: 1.2;
+
       white-space: nowrap;
       padding: 0 10px;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 205, 225, 0.5);
+
+      text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.8),
+        0 0 25px rgba(255, 205, 225, 0.5);
     }
 
     .hint {
       font-family: "Forum", serif;
       font-size: clamp(12px, 2vw, 16px);
       font-weight: 400;
+
       letter-spacing: 2px;
       text-transform: uppercase;
+
       color: rgba(255, 255, 255, 0.75);
+
       animation: pulse 2.5s infinite ease-in-out;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
+      0%,
+      100% {
+        opacity: 0.4;
+      }
+
+      50% {
+        opacity: 1;
+      }
     }
 
     /* =========================================
        ВТОРОЙ БЛОК — ИМЕНА
     ========================================= */
+
     .section-names {
       position: relative;
       z-index: 2;
+
       width: 100%;
       min-height: 100vh;
       min-height: 100dvh;
+
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
+
       padding: 12vh 20px 60px;
+
       background-image: url("portrait.png");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
+
       isolation: isolate;
     }
 
     .section-names::before {
       content: "";
+
       position: absolute;
       inset: 0;
+
       background: rgba(24, 5, 9, 0.4);
+
       z-index: -1;
     }
 
     .invitation-content {
       position: relative;
       z-index: 1;
+
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+
       width: 100%;
       max-width: 100%;
+
       color: #e8dccc;
+
       perspective: 1000px;
     }
 
@@ -186,7 +231,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
+
       gap: 3vw;
+
       max-width: 100%;
       transform-style: preserve-3d;
     }
@@ -201,8 +248,10 @@
       font-family: "Cinzel", serif;
       font-size: clamp(70px, 10vw, 130px);
       font-weight: 400;
+
       line-height: 0.8;
       margin-bottom: 15px;
+
       white-space: nowrap;
     }
 
@@ -210,6 +259,7 @@
       font-family: "Cinzel", serif;
       font-size: clamp(20px, 3vw, 36px);
       font-weight: 400;
+
       letter-spacing: 0.15em;
       white-space: nowrap;
     }
@@ -218,6 +268,7 @@
       font-family: "Cinzel", serif;
       font-size: clamp(36px, 5vw, 70px);
       font-weight: 400;
+
       padding-bottom: 10px;
       white-space: nowrap;
     }
@@ -226,61 +277,115 @@
       font-family: "Cinzel", serif;
       font-size: clamp(16px, 2vw, 24px);
       font-weight: 400;
+
       letter-spacing: 0.5em;
       margin-top: 20px;
+
       white-space: nowrap;
     }
 
-    /* Анимация букв */
+    /* =========================================
+       АНИМАЦИЯ БУКВ ИМЁН
+    ========================================= */
+
     .char {
       display: inline-block;
+
       opacity: 0;
-      transform: translateY(40px) rotateY(180deg) rotateX(45deg) scale(0.5);
+
+      transform:
+        translateY(40px)
+        rotateY(180deg)
+        rotateX(45deg)
+        scale(0.5);
+
       transform-origin: center center;
       backface-visibility: hidden;
     }
 
     .char.animate {
-      animation: tumbleIn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      animation:
+        tumbleIn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     }
 
     @keyframes tumbleIn {
-      0% { opacity: 0; transform: translateY(40px) rotateY(180deg) rotateX(45deg) scale(0.5); }
-      100% { opacity: 1; transform: translateY(0) rotateY(0deg) rotateX(0deg) scale(1); }
+      0% {
+        opacity: 0;
+
+        transform:
+          translateY(40px)
+          rotateY(180deg)
+          rotateX(45deg)
+          scale(0.5);
+      }
+
+      100% {
+        opacity: 1;
+
+        transform:
+          translateY(0)
+          rotateY(0deg)
+          rotateX(0deg)
+          scale(1);
+      }
     }
 
     /* =========================================
        ТРЕТИЙ БЛОК — БЕЛЫЙ ФОН
     ========================================= */
+
     .section-details {
       position: relative;
       z-index: 1;
+
       width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+
       background-color: #fcfbf9;
       color: #1a1a1a;
+
       display: flex;
       flex-direction: row;
-      align-items: center;
+      align-items: stretch;
       justify-content: space-between;
-      padding: 10vh 0 10vh 8vw;
+
+      /*
+        Слева оставляем отступ для текста.
+        Справа и снизу отступов нет.
+      */
+
+      padding: 10vh 0 0 8vw;
+
       gap: 20px;
+
       overflow: hidden;
     }
+
+    /* =========================================
+       ТЕКСТОВАЯ ЧАСТЬ
+    ========================================= */
 
     .text-side {
       flex: 1;
       min-width: 0;
+
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
+
       max-width: 650px;
+
+      padding-bottom: 10vh;
     }
 
     .title-3 {
       font-family: "Sloop ScriptOne", cursive;
       font-size: clamp(36px, 5.5vw, 72px);
+
       color: #4a0e1c;
+
       margin-bottom: 15px;
       line-height: 1.1;
     }
@@ -288,30 +393,43 @@
     .subtitle-3 {
       font-family: "Forum", serif;
       font-size: clamp(16px, 2vw, 22px);
+
       line-height: 1.6;
       color: #333;
+
       margin-bottom: 30px;
       letter-spacing: 1px;
     }
 
-    /* УВЕЛИЧЕННАЯ В 2 РАЗА ДАТА */
     .date-large-3 {
-      font-family: "Sloop ScriptOne", cursive; 
-      font-size: clamp(100px, 14vw, 200px); /* Размер увеличен в 2 раза */
+      font-family: "Sloop ScriptOne", cursive;
+      font-size: clamp(100px, 14vw, 200px);
       font-weight: normal;
+
       color: #4a0e1c;
       letter-spacing: 0.05em;
+
       border: none;
       padding: 0;
       margin-top: 10px;
+
       line-height: 1;
     }
 
-    /* Анимация текста сверху вниз */
+    /* =========================================
+       ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА СНИЗУ ВВЕРХ
+    ========================================= */
+
     .fade-up-element {
       opacity: 0;
-      transform: translateY(-40px);
-      transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      transform: translateY(50px);
+
+      transition:
+        opacity 1.4s ease,
+        transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+      will-change: opacity, transform;
     }
 
     .section-details.active .fade-up-element {
@@ -319,237 +437,491 @@
       transform: translateY(0);
     }
 
-    .section-details.active .fade-up-element:nth-child(1) { transition-delay: 0.1s; }
-    .section-details.active .fade-up-element:nth-child(2) { transition-delay: 0.3s; }
-    .section-details.active .fade-up-element:nth-child(3) { transition-delay: 0.5s; }
+    /*
+      Текст появляется последовательно.
+      Каждый следующий элемент начинает движение
+      после предыдущего.
+    */
 
-    /* Фотография */
+    .section-details.active .title-3 {
+      transition-delay: 0.15s;
+    }
+
+    .section-details.active .subtitle-3 {
+      transition-delay: 0.45s;
+    }
+
+    .section-details.active .date-large-3 {
+      transition-delay: 0.75s;
+    }
+
+    /* =========================================
+       ФОТОГРАФИЯ — СПРАВА НАЛЕВО
+    ========================================= */
+
     .image-side {
-      flex: 1.2;
+      flex: 0 0 48%;
       min-width: 0;
-      display: flex;
-      justify-content: flex-end;
-      align-items: flex-end;
+
       position: relative;
-      height: 75vh;
+
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-end;
+
+      /*
+        Фото растягивается до правого края.
+        У контейнера нет отступа снизу и справа.
+      */
+
+      height: auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+
+      margin: 0;
+      padding: 0;
+
       overflow: hidden;
     }
 
     .glamour-image {
       display: block;
+
+      /*
+        Заполняем всю область изображения.
+        Фото обрезается, а не сжимается.
+      */
+
       width: 100%;
       height: 100%;
-      object-fit: cover; 
-      object-position: right bottom; 
-      
+
+      object-fit: cover;
+      object-position: right bottom;
+
+      /*
+        Начальное положение — за правым краем.
+        При появлении фото плавно выезжает влево.
+      */
+
       opacity: 0;
-      transform: translateX(300px) rotate(10deg) scale(0.9);
-      transition: opacity 2.5s ease, transform 2.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-      filter: drop-shadow(0 20px 30px rgba(74, 14, 28, 0.15));
+      transform: translateX(100%);
+
+      transition:
+        opacity 1.8s ease,
+        transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+
+      filter: drop-shadow(
+        0 20px 30px rgba(74, 14, 28, 0.15)
+      );
+
+      will-change: opacity, transform;
     }
 
     .section-details.active .glamour-image {
       opacity: 1;
-      transform: translateX(0) rotate(0deg) scale(1);
-      animation: floatImage 5s ease-in-out infinite alternate 2.5s;
-    }
+      transform: translateX(0);
 
-    @keyframes floatImage {
-      0% { transform: translateY(0) rotate(0deg) scale(1); }
-      100% { transform: translateY(-15px) rotate(1deg) scale(1.02); }
+      transition-delay: 0.2s;
     }
 
     /* =========================================
-       АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ
+       МОБИЛЬНАЯ ВЕРСИЯ
     ========================================= */
+
     @media (max-width: 900px) {
+
       .section-details {
         flex-direction: column;
-        padding: 8vh 20px;
+        align-items: stretch;
+
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        /*
+          Белый блок начинается с небольшого отступа.
+          Снизу отступа нет.
+        */
+
+        padding: 8vh 20px 0;
+
         gap: 40px;
-        justify-content: center;
+        justify-content: flex-start;
       }
 
       .text-side {
         width: 100%;
+        max-width: 650px;
+
+        flex: none;
+
         align-items: center;
         text-align: center;
-        margin-bottom: 0;
+
+        margin: 0 auto;
+        padding-bottom: 0;
       }
 
-      .title-3 { font-size: clamp(32px, 8vw, 50px); }
-      .subtitle-3 { font-size: clamp(15px, 4vw, 18px); }
-      
-      /* Увеличенная дата для мобильных */
-      .date-large-3 { font-size: clamp(90px, 20vw, 140px); }
+      .title-3 {
+        font-size: clamp(32px, 8vw, 50px);
+      }
+
+      .subtitle-3 {
+        font-size: clamp(15px, 4vw, 18px);
+      }
+
+      .date-large-3 {
+        font-size: clamp(90px, 20vw, 140px);
+      }
+
+      /*
+        Фотография занимает всю ширину экрана.
+        Контейнер выходит за боковые отступы белого блока.
+      */
 
       .image-side {
-        width: 100%;
         flex: none;
+
+        width: calc(100% + 40px);
         height: 50vh;
-        justify-content: center;
+        height: 50dvh;
+
+        min-height: 350px;
+
+        align-self: flex-end;
+
+        margin: 0 -20px 0 0;
+        padding: 0;
+
+        justify-content: flex-end;
+        align-items: stretch;
+
+        overflow: hidden;
       }
-      
+
       .glamour-image {
         width: 100%;
         height: 100%;
+
         object-fit: cover;
         object-position: right bottom;
-        transform: translateX(150px) rotate(10deg) scale(0.9);
+
+        transform: translateX(100%);
       }
-      
+
       .section-details.active .glamour-image {
-        transform: translateX(0) rotate(0deg) scale(1);
+        transform: translateX(0);
       }
     }
+
+    /* =========================================
+       МАЛЕНЬКИЕ ЭКРАНЫ
+    ========================================= */
 
     @media (max-width: 380px) {
-      .section-names { padding-left: 10px; padding-right: 10px; }
-      .names-layout { gap: 2vw; }
-      .big-letter { font-size: 58px; }
-      .name-text { font-size: 15px; letter-spacing: 0.04em; }
-      .ampersand { font-size: 30px; }
-      .date-text { font-size: 12px; letter-spacing: 0.2em; }
+
+      .section-names {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .names-layout {
+        gap: 2vw;
+      }
+
+      .big-letter {
+        font-size: 58px;
+      }
+
+      .name-text {
+        font-size: 15px;
+        letter-spacing: 0.04em;
+      }
+
+      .ampersand {
+        font-size: 30px;
+      }
+
+      .date-text {
+        font-size: 12px;
+        letter-spacing: 0.2em;
+      }
+
+      .date-large-3 {
+        font-size: 90px;
+      }
+
+      .image-side {
+        height: 45vh;
+        height: 45dvh;
+        min-height: 300px;
+      }
     }
 
+    /* =========================================
+       УМЕНЬШЕНИЕ АНИМАЦИЙ
+    ========================================= */
+
     @media (prefers-reduced-motion: reduce) {
-      html.scrollable, body.scrollable { scroll-behavior: auto; }
+
+      html.scrollable,
+      body.scrollable {
+        scroll-behavior: auto;
+      }
+
+      .fade-up-element,
+      .glamour-image {
+        transition-duration: 0.01ms;
+      }
     }
+
   </style>
 </head>
 
 <body>
 
-  <!-- ШТОРА -->
+  <!-- =========================================
+       ШТОРА
+  ========================================= -->
+
   <div class="curtain" id="curtain">
+
     <div class="content">
       <div class="title">Вы получили приглашение</div>
       <div class="hint">Нажмите, чтобы открыть</div>
     </div>
+
   </div>
 
-  <!-- ИМЕНА -->
+  <!-- =========================================
+       ИМЕНА
+  ========================================= -->
+
   <div class="section-names" id="section-names">
+
     <div class="invitation-content">
+
       <div class="names-layout">
+
         <div class="name-column">
           <div class="big-letter" data-text="A">A</div>
           <div class="name-text" data-text="ANNA">ANNA</div>
         </div>
+
         <div class="ampersand" data-text="&">&amp;</div>
+
         <div class="name-column">
           <div class="big-letter" data-text="D">D</div>
           <div class="name-text" data-text="DMITRY">DMITRY</div>
         </div>
+
       </div>
-      <div class="date-text" data-text="01 . 12 . 2026">01 . 12 . 2026</div>
+
+      <div class="date-text" data-text="01 . 12 . 2026">
+        01 . 12 . 2026
+      </div>
+
     </div>
+
   </div>
 
-  <!-- БЕЛЫЙ БЛОК -->
+  <!-- =========================================
+       БЕЛЫЙ БЛОК
+  ========================================= -->
+
   <div class="section-details" id="section-details">
-    
+
+    <!-- ТЕКСТ -->
+
     <div class="text-side">
-      <div class="title-3 fade-up-element">Дорогие близкие и друзья</div>
-      
+
+      <div class="title-3 fade-up-element">
+        Дорогие близкие и друзья
+      </div>
+
       <div class="subtitle-3 fade-up-element">
         С трепетом и радостью приглашаем вас разделить с нами один из самых важных и счастливых дней в нашей жизни. Мы будем искренне рады видеть вас на нашем торжестве, посвященном дню создания нашей семьи. Ваше присутствие сделает этот праздник по-настоящему особенным!
       </div>
-      
-      <!-- Увеличенная дата -->
-      <div class="date-large-3 fade-up-element">01.12.2026</div>
+
+      <div class="date-large-3 fade-up-element">
+        01.12.2026
+      </div>
+
     </div>
 
+    <!-- ФОТОГРАФИЯ -->
+
     <div class="image-side">
-      <img src="шампанское.png" alt="Шампанское" class="glamour-image">
+
+      <img
+        src="шампанское.png"
+        alt="Шампанское"
+        class="glamour-image"
+      >
+
     </div>
 
   </div>
 
-  <!-- JAVASCRIPT -->
+  <!-- =========================================
+       JAVASCRIPT
+  ========================================= -->
+
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+
       const html = document.documentElement;
       const body = document.body;
+
       const curtain = document.getElementById("curtain");
       const sectionDetails = document.getElementById("section-details");
 
       let curtainOpened = false;
       let scrollEnabled = false;
 
-      // 1. РАЗБИВАЕМ ТЕКСТ НА БУКВЫ
-      const textElements = document.querySelectorAll(".big-letter, .name-text, .ampersand, .date-text");
+      /* =========================================
+         1. РАЗБИВАЕМ ИМЕНА НА БУКВЫ
+      ========================================= */
+
+      const textElements = document.querySelectorAll(
+        ".big-letter, .name-text, .ampersand, .date-text"
+      );
+
       let globalCharIndex = 0;
 
       textElements.forEach((el) => {
+
         const text = el.getAttribute("data-text");
+
         if (!text) return;
+
         el.innerHTML = "";
+
         const chars = Array.from(text);
+
         chars.forEach((char) => {
+
           const span = document.createElement("span");
+
           span.textContent = char === " " ? "\u00A0" : char;
+
           span.classList.add("char");
-          span.style.animationDelay = `${globalCharIndex * 0.08}s`;
+
+          span.style.animationDelay =
+            `${globalCharIndex * 0.08}s`;
+
           globalCharIndex++;
+
           el.appendChild(span);
+
         });
+
       });
 
-      // 2. ЗАПУСК АНИМАЦИИ БУКВ
+      /* =========================================
+         2. АНИМАЦИЯ ИМЁН
+      ========================================= */
+
       function animateLetters() {
+
         const chars = document.querySelectorAll(".char");
+
         chars.forEach((char) => {
           char.classList.add("animate");
         });
+
       }
 
-      // 3. ВКЛЮЧЕНИЕ ПРОКРУТКИ
-      function enableScroll() {
-        if (scrollEnabled) return;
-        scrollEnabled = true;
+      /* =========================================
+         3. ВКЛЮЧЕНИЕ ПРОКРУТКИ
+      ========================================= */
 
-        // Сброс скролла в самый верх
-        window.scrollTo(0, 0);
+      function enableScroll() {
+
+        if (scrollEnabled) return;
+
+        scrollEnabled = true;
 
         html.classList.add("scrollable");
         body.classList.add("scrollable");
+
         curtain.style.display = "none";
 
-        setTimeout(() => { animateLetters(); }, 300);
+        setTimeout(() => {
+          animateLetters();
+        }, 300);
+
       }
 
-      // 4. ОТКРЫТИЕ ШТОРЫ
+      /* =========================================
+         4. ОТКРЫТИЕ ШТОРЫ
+      ========================================= */
+
       curtain.addEventListener("click", () => {
+
         if (curtainOpened) return;
+
         curtainOpened = true;
+
         curtain.classList.add("opened");
+
+        /*
+          Страховка на случай, если transitionend
+          не сработает в браузере.
+        */
+
+        setTimeout(() => {
+
+          if (!scrollEnabled) {
+            enableScroll();
+          }
+
+        }, 4500);
+
       });
 
       curtain.addEventListener("transitionend", (event) => {
+
         if (event.target !== curtain) return;
+
         if (event.propertyName !== "transform") return;
+
         enableScroll();
+
       });
 
-      // Страховка
-      curtain.addEventListener("click", () => {
-        setTimeout(() => {
-          if (curtainOpened && !scrollEnabled) enableScroll();
-        }, 4500);
-      });
+      /* =========================================
+         5. АНИМАЦИЯ БЕЛОГО БЛОКА
+      ========================================= */
 
-      // 5. АНИМАЦИЯ БЕЛОГО БЛОКА
+      /*
+        Запускаем анимацию, когда белый блок
+        появляется в области просмотра.
+
+        Небольшой threshold позволяет срабатывать
+        даже на экранах, где блок выше окна браузера.
+      */
+
       const observer = new IntersectionObserver((entries) => {
+
         entries.forEach((entry) => {
+
           if (entry.isIntersecting) {
+
             entry.target.classList.add("active");
+
             observer.unobserve(entry.target);
+
           }
+
         });
-      }, { threshold: 0.6 });
+
+      }, {
+        threshold: 0.15,
+        rootMargin: "0px 0px -5% 0px"
+      });
 
       observer.observe(sectionDetails);
+
     });
   </script>
 
