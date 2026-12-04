@@ -324,28 +324,25 @@
   </div>
 
   <script>
-    // Ждем загрузки страницы
     document.addEventListener("DOMContentLoaded", () => {
       
-      // Находим все элементы, которые нужно анимировать
+      // 1. Подготавливаем текст: разбиваем на буквы
       const textElements = document.querySelectorAll('.big-letter, .name-text, .ampersand, .date-text');
-      let globalCharIndex = 0; // Глобальный индекс для создания каскадной задержки
+      let globalCharIndex = 0;
 
       textElements.forEach(el => {
-        // Берем оригинальный текст из data-атрибута
         const text = el.getAttribute('data-text');
         if (!text) return;
         
-        el.innerHTML = ''; // Очищаем контейнер
+        el.innerHTML = ''; 
         
-        // Разбиваем текст на символы и оборачиваем каждый в span
         const chars = text.split('');
         chars.forEach((char) => {
           const span = document.createElement('span');
-          span.textContent = char === ' ' ? '\u00A0' : char; // Заменяем пробел на неразрывный
+          span.textContent = char === ' ' ? '\u00A0' : char; 
           span.classList.add('char');
           
-          // Добавляем каскадную задержку (каждая буква чуть позже предыдущей)
+          // Каскадная задержка для каждой буквы
           span.style.animationDelay = `${globalCharIndex * 0.08}s`;
           globalCharIndex++;
           
@@ -353,19 +350,30 @@
         });
       });
 
-      // Обработчик клика для запуска анимации
       const page1 = document.getElementById('page1');
+      let isOpened = false;
+
+      // 2. Клик по первой странице
       page1.addEventListener('click', () => {
-        // 1. Запускаем шторку
+        if (isOpened) return;
+        isOpened = true;
         page1.classList.add('opened');
-        
-        // 2. Запускаем 3D-анимацию текста с задержкой 1.5 секунды
-        // (когда штора уже прилично поднялась)
-        setTimeout(() => {
-          document.querySelectorAll('.char').forEach(char => {
-            char.classList.add('animate');
-          });
-        }, 1500);
+      });
+
+      // 3. Отслеживаем момент, когда шторка ПОЛНОСТЬЮ уехала вверх
+      page1.addEventListener('transitionend', (e) => {
+        // Проверяем, что закончилась именно анимация движения шторки (transform)
+        if (e.propertyName === 'transform') {
+          
+          // Даем небольшую паузу (0.3 сек), чтобы глаз увидел чистый фон,
+          // и только потом запускаем 3D-полет букв.
+          setTimeout(() => {
+            document.querySelectorAll('.char').forEach(char => {
+              char.classList.add('animate');
+            });
+          }, 300); 
+          
+        }
       });
     });
   </script>
