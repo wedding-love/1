@@ -27,32 +27,32 @@
       padding: 0;
     }
 
-    /* По умолчанию скролл заблокирован, пока штора не откроется */
+    /* Изначально скролл запрещен */
     html, body {
       width: 100%;
       margin: 0;
       padding: 0;
-      overflow: hidden;
+      overflow: hidden; 
       background-color: #180509;
-      scroll-behavior: smooth;
     }
 
     /* Класс, который включает скролл после открытия шторы */
     body.scrollable {
       overflow-y: auto;
       overflow-x: hidden;
+      scroll-behavior: smooth;
     }
 
     /* =========================================
-       СТРАНИЦА 1 (Штора)
+       ШТОРА (ПЕРВЫЙ ЭКРАН)
        ========================================= */
-    .page-1 {
-      position: fixed; /* Фиксируем, чтобы она уезжала поверх всего */
+    .curtain {
+      position: fixed;
       top: 0;
       left: 0;
-      width: 100%;
-      height: 100vh;
-      z-index: 50;
+      width: 100vw;
+      height: 100dvh; /* 100dvh учитывает панели браузера на мобильных */
+      z-index: 100;
       cursor: pointer;
       background-image: url("image 77.jpeg");
       background-position: center;
@@ -68,7 +68,7 @@
       will-change: transform;
     }
 
-    .page-1::before {
+    .curtain::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -82,7 +82,7 @@
       z-index: -1;
     }
 
-    .page-1.opened {
+    .curtain.opened {
       transform: translateY(-100%);
     }
 
@@ -96,14 +96,15 @@
       transition: opacity 0.8s ease;
     }
 
-    .page-1.opened .content {
+    .curtain.opened .content {
       opacity: 0;
     }
 
+    /* УМЕНЬШЕННЫЙ РАЗМЕР ШРИФТА */
     .title {
       font-family: "Sloop ScriptOne", cursive;
       color: #fff7fb;
-      font-size: clamp(42px, 7.5vw, 96px);
+      font-size: clamp(28px, 5.5vw, 72px); 
       font-weight: normal;
       line-height: 1.2;
       white-space: nowrap;
@@ -127,19 +128,18 @@
     }
 
     /* =========================================
-       СТРАНИЦА 2 (Имена)
+       ВТОРОЙ БЛОК (Имена)
        ========================================= */
-    .page-2 {
+    .section-names {
       position: relative;
       width: 100%;
-      height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start; 
       padding-top: 12vh; 
       
-      /* Убедитесь, что файл называется portrait.png */
       background-image: url("portrait.png"); 
       background-position: center;
       background-size: cover;
@@ -147,7 +147,7 @@
       isolation: isolate;
     }
 
-    .page-2::before {
+    .section-names::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -234,12 +234,12 @@
     }
 
     /* =========================================
-       СТРАНИЦА 3 (Белый фон, Текст, Фото)
+       ТРЕТИЙ БЛОК (Белый фон, Текст, Фото)
        ========================================= */
-    .page-3 {
+    .section-details {
       position: relative;
       width: 100%;
-      min-height: 100vh;
+      min-height: 100dvh;
       background-color: #fcfbf9; 
       color: #1a1a1a;
       display: flex;
@@ -296,14 +296,14 @@
       transition: opacity 1s ease, transform 1s ease;
     }
 
-    .page-3.active .fade-up-element {
+    .section-details.active .fade-up-element {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .page-3.active .fade-up-element:nth-child(1) { transition-delay: 0.2s; }
-    .page-3.active .fade-up-element:nth-child(2) { transition-delay: 0.5s; }
-    .page-3.active .fade-up-element:nth-child(3) { transition-delay: 0.8s; }
+    .section-details.active .fade-up-element:nth-child(1) { transition-delay: 0.2s; }
+    .section-details.active .fade-up-element:nth-child(2) { transition-delay: 0.5s; }
+    .section-details.active .fade-up-element:nth-child(3) { transition-delay: 0.8s; }
 
     /* Фото */
     .image-side {
@@ -325,7 +325,7 @@
       filter: drop-shadow(0 20px 30px rgba(74, 14, 28, 0.2));
     }
 
-    .page-3.active .glamour-image {
+    .section-details.active .glamour-image {
       opacity: 1;
       transform: translateX(0) rotate(0deg) scale(1);
       animation: floatImage 4s ease-in-out infinite alternate 1.5s; 
@@ -340,11 +340,11 @@
        АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ
        ========================================= */
     @media (max-width: 768px) {
-      .page-2 {
+      .section-names {
         padding-top: 8vh;
       }
       
-      .page-3 {
+      .section-details {
         flex-direction: column;
         padding-top: 10vh;
         padding-bottom: 10vh;
@@ -375,16 +375,16 @@
 
 <body>
 
-  <!-- СТРАНИЦА 1 (Штора) -->
-  <div class="page-1" id="page1">
+  <!-- ШТОРА (ПЕРВЫЙ ЭКРАН) -->
+  <div class="curtain" id="curtain">
     <div class="content">
       <div class="title">Вы получили приглашение</div>
       <div class="hint">Нажмите, чтобы открыть</div>
     </div>
   </div>
 
-  <!-- СТРАНИЦА 2 (Имена) -->
-  <div class="page-2" id="page2">
+  <!-- ВТОРОЙ БЛОК (Имена) -->
+  <div class="section-names" id="section-names">
     <div class="invitation-content">
       <div class="names-layout">
         <div class="name-column">
@@ -401,8 +401,8 @@
     </div>
   </div>
 
-  <!-- СТРАНИЦА 3 (Белая, с текстом и фото) -->
-  <div class="page-3" id="page3">
+  <!-- ТРЕТИЙ БЛОК (Белый фон, Текст, Фото) -->
+  <div class="section-details" id="section-details">
     
     <!-- Левая часть (Текст) -->
     <div class="text-side">
@@ -413,7 +413,7 @@
 
     <!-- Правая часть (Фото) -->
     <div class="image-side">
-      <!-- Убедитесь, что картинка лежит в той же папке -->
+      <!-- Картинка должна лежать в той же папке -->
       <img src="Гламурная рука с шампанским и вишней-Photoroom.png" alt="Шампанское" class="glamour-image">
     </div>
 
@@ -422,7 +422,7 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       
-      // === 1. ПОДГОТОВКА ТЕКСТА (СТРАНИЦА 2) ===
+      // === 1. ПОДГОТОВКА ТЕКСТА (РАЗБИВАЕМ НА БУКВЫ) ===
       const textElements = document.querySelectorAll('.big-letter, .name-text, .ampersand, .date-text');
       let globalCharIndex = 0;
 
@@ -442,22 +442,23 @@
       });
 
       // === 2. ЛОГИКА ОТКРЫТИЯ ШТОРЫ ===
-      const page1 = document.getElementById('page1');
+      const curtain = document.getElementById('curtain');
       
-      page1.addEventListener('click', () => {
-        page1.classList.add('opened');
+      curtain.addEventListener('click', () => {
+        curtain.classList.add('opened');
       });
 
       // Когда шторка полностью уехала вверх
-      page1.addEventListener('transitionend', (e) => {
+      curtain.addEventListener('transitionend', (e) => {
         if (e.propertyName === 'transform') {
+          
           // Включаем скролл для страницы
           document.body.classList.add('scrollable');
           
-          // Убираем штору, чтобы она не мешала (опционально)
-          page1.style.display = 'none'; 
+          // Полностью скрываем штору, чтобы она не мешала
+          curtain.style.display = 'none'; 
           
-          // Запускаем анимацию букв на 2 странице
+          // Запускаем анимацию букв на втором блоке
           setTimeout(() => {
             document.querySelectorAll('.char').forEach(char => {
               char.classList.add('animate');
@@ -466,22 +467,20 @@
         }
       });
 
-      // === 3. АНИМАЦИЯ ПРИ СКРОЛЛЕ (СТРАНИЦА 3) ===
-      const page3 = document.getElementById('page3');
+      // === 3. АНИМАЦИЯ ПРИ СКРОЛЛЕ (ТРЕТИЙ БЛОК) ===
+      const sectionDetails = document.getElementById('section-details');
       
-      // Используем IntersectionObserver, чтобы поймать момент, когда страница 3 появляется на экране
+      // Отслеживаем, когда третий блок появляется в зоне видимости
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            // Добавляем класс active, который запускает CSS-анимации текста и фото
             entry.target.classList.add('active');
-            // Отключаем наблюдение, чтобы анимация не сбрасывалась при скролле туда-сюда
-            observer.unobserve(entry.target);
+            observer.unobserve(entry.target); // Отключаем после срабатывания
           }
         });
-      }, { threshold: 0.3 }); // Срабатывает, когда страница видна на 30%
+      }, { threshold: 0.2 }); // Срабатывает, когда блок виден на 20%
 
-      observer.observe(page3);
+      observer.observe(sectionDetails);
 
     });
   </script>
