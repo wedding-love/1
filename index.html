@@ -676,9 +676,11 @@
       text-shadow: 0 1px 5px rgba(0,0,0,0.5);
     }
 
-    /* 70 / 30 — слайдер и столбик оттенков */
+    /* 70 / 30 — слайдер слева, столбик оттенков справа, всегда в одну строку */
     .dresscode-content {
       display: flex;
+      flex-wrap: nowrap;
+      flex-direction: row;
       gap: 20px;
       align-items: stretch;
       justify-content: center;
@@ -867,29 +869,27 @@
       }
     }
 
-    /* Мобилка: слайдер сверху, 4 оттенка горизонтальной полоской снизу */
-    @media (max-width: 768px) {
+    /* На узких экранах палитра остаётся СПРАВА от слайдера */
+    @media (max-width: 600px) {
       .dresscode-content {
-        flex-direction: column;
-        gap: 20px;
+        gap: 10px;
+      }
+
+      .dresscode-arrow {
+        width: 24px;
+        height: 24px;
       }
 
       .dresscode-slider-area {
-        flex: 0 0 auto;
-        width: 100%;
+        gap: 4px;
       }
 
       .dresscode-palette {
-        flex: 0 0 auto;
-        flex-direction: row;
-        width: 100%;
-        height: 70px;
-        gap: 8px;
+        gap: 4px;
       }
 
       .dresscode-swatch {
-        flex: 1 1 0;
-        height: 100%;
+        padding: 1px;
       }
     }
 
@@ -906,8 +906,7 @@
       .program-column { gap: 35px; }
       .program-time { font-size: 22px; }
       .program-name { font-size: 12px; }
-      .dresscode-arrow { width: 26px; height: 26px; }
-      .dresscode-palette { height: 60px; }
+      .dresscode-arrow { width: 20px; height: 20px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1041,7 +1040,7 @@
           </button>
         </div>
 
-        <!-- Столбик 4 оттенков — 30%, на всю высоту слайдера -->
+        <!-- Столбик 4 оттенков — 30%, сбоку от слайдера -->
         <div class="dresscode-palette">
           <img src="Изображение 84.jpeg" alt="Оттенок 1" class="dresscode-swatch">
           <img src="Изображение 87.jpeg" alt="Оттенок 2" class="dresscode-swatch">
