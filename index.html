@@ -309,14 +309,15 @@
       
       opacity: 0;
       transform: translateX(-100px);
-      transition: opacity 2.5s ease, transform 2.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 2.5s ease-out, transform 2.5s ease-out;
       will-change: opacity, transform;
     }
 
     .fade-up-element {
       opacity: 0;
-      transform: translateY(-50px);
-      transition: opacity 2.5s ease, transform 2.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(-40px);
+      /* Плавный ease-out вместо резкого cubic-bezier */
+      transition: opacity 2.5s ease-out, transform 2.5s ease-out;
       will-change: opacity, transform;
     }
 
@@ -334,7 +335,6 @@
     .section-details.active .subtitle-3 { transition-delay: 1.0s; }
     .section-details.active .date-large-3 { transition-delay: 3.0s; }
 
-    /* ФОТОГРАФИЯ — УСКОРЕНО */
     .image-side {
       flex: 0 0 48%;
       min-width: 0;
@@ -358,8 +358,7 @@
       opacity: 0;
       transform: translateX(100%);
       
-      /* Ускорили анимацию фото до 1.5 секунд */
-      transition: opacity 1.5s ease, transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 1.5s ease-out, transform 1.5s ease-out;
       filter: drop-shadow(0 20px 30px rgba(74, 14, 28, 0.15));
       will-change: opacity, transform;
     }
@@ -367,7 +366,6 @@
     .section-details.active .glamour-image {
       opacity: 1;
       transform: translateX(0);
-      /* Задержка 2.5с (чуть раньше, чтобы не так долго ждать) */
       transition-delay: 2.5s; 
     }
 
@@ -383,8 +381,8 @@
       justify-content: center;
       align-items: center;
       
-      /* ИСПРАВЛЕНО: Новое изображение локации */
-      background-image: url("Изображение 12.jpeg");
+      /* Фон блока - Изображение 80.jpeg */
+      background-image: url("Изображение 80.jpeg");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -405,18 +403,19 @@
       position: relative;
       max-width: 600px;
       width: 100%;
-      background: rgba(252, 251, 249, 0.85); 
+      background: rgba(252, 251, 249, 0.88); 
       backdrop-filter: blur(12px); 
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       border-radius: 20px;
       padding: 50px 40px;
       text-align: center;
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
       
       opacity: 0;
-      transform: translateY(60px) scale(0.95);
-      transition: opacity 2s ease, transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(60px) scale(0.96);
+      /* Плавный ease-out, 1.8 секунды */
+      transition: opacity 1.8s ease-out, transform 1.8s ease-out;
       will-change: opacity, transform;
     }
 
@@ -425,54 +424,77 @@
       transform: translateY(0) scale(1);
     }
 
-    /* ШРИФТЫ БЛОКА ЛОКАЦИИ (ТОЛЬКО 2 ШРИФТА) */
+    /* =========================================
+       ЕДИНЫЕ ШРИФТЫ В БЛОКЕ ЛОКАЦИИ
+       (Только 2 шрифта: Sloop для заголовка, Forum для остального)
+       Все Forum-элементы: одинаковый размер, цвет, вес, отступы
+    ========================================= */
     
-    /* Заголовок - рукописный (как "Дорогие близкие") */
+    /* Заголовок — рукописный (как "Дорогие близкие") */
     .venue-title {
       font-family: "Sloop ScriptOne", cursive;
-      font-size: clamp(36px, 5vw, 60px);
+      font-size: clamp(36px, 5.5vw, 72px);
       color: #4a0e1c;
-      margin-bottom: 20px;
+      margin-bottom: 25px;
       line-height: 1.1;
+      font-weight: normal;
     }
 
-    /* Подзаголовок - Forum (как основной текст) */
-    .venue-subtitle {
+    /* Единый стиль для Forum-текста (подзаголовок, адрес, кнопка) */
+    .venue-text {
       font-family: "Forum", serif;
-      font-size: clamp(14px, 2vw, 18px);
-      color: #555;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      margin-bottom: 15px;
-    }
-
-    /* Адрес - Forum */
-    .venue-address {
-      font-family: "Forum", serif;
-      font-size: clamp(18px, 2.5vw, 26px);
-      color: #1a1a1a;
-      line-height: 1.5;
-      margin-bottom: 30px;
+      font-size: clamp(16px, 2vw, 22px);
+      color: #333;
+      line-height: 1.6;
+      letter-spacing: 1px;
       font-weight: 400;
+      text-transform: uppercase;
+      margin-bottom: 25px;
     }
 
-    /* Кнопка - Forum */
+    /* Фото ресторана внутри карточки */
+    .venue-image {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      margin: 0 auto 30px;
+      border-radius: 12px;
+      box-shadow: 0 15px 30px rgba(74, 14, 28, 0.2);
+      object-fit: cover;
+      
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+      will-change: opacity, transform;
+    }
+
+    .section-venue.active .venue-image {
+      opacity: 1;
+      transform: translateY(0);
+      /* Появление фото после заголовка и текста */
+      transition-delay: 0.8s;
+    }
+
+    /* Кнопка — тот же стиль Forum */
     .venue-btn {
       display: inline-block;
       position: relative;
       padding: 15px 40px;
       font-family: "Forum", serif;
-      font-size: clamp(14px, 2vw, 18px);
+      font-size: clamp(16px, 2vw, 22px);
       color: #fff;
       background-color: #4a0e1c;
       text-decoration: none;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 1px;
+      font-weight: 400;
       border-radius: 50px;
       overflow: hidden;
       transition: all 0.4s ease;
       box-shadow: 0 10px 20px rgba(74, 14, 28, 0.2);
       border: 2px solid #4a0e1c;
+      margin-bottom: 0;
     }
 
     .venue-btn::before {
@@ -483,7 +505,7 @@
       width: 0%;
       height: 100%;
       background-color: #fcfbf9;
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.4s ease-out;
       z-index: -1;
     }
 
@@ -497,8 +519,9 @@
       width: 100%;
     }
 
-    .section-venue.active .venue-card {
-      transition-delay: 0.3s;
+    /* Убираем лишний отступ у последнего Forum-элемента */
+    .venue-card .venue-text:last-of-type {
+      margin-bottom: 30px;
     }
 
     /* =========================================
@@ -560,9 +583,6 @@
       .venue-card {
         padding: 30px 20px;
       }
-      .venue-address {
-        margin-bottom: 25px;
-      }
     }
 
     @media (max-width: 380px) {
@@ -578,7 +598,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html.scrollable, body.scrollable { scroll-behavior: auto; }
-      .fade-up-element, .glamour-image, .date-large-3, .venue-card { 
+      .fade-up-element, .glamour-image, .date-large-3, .venue-card, .venue-image { 
         transition-duration: 0.01ms; 
       }
     }
@@ -636,15 +656,18 @@
   <div class="section-venue" id="section-venue">
     
     <div class="venue-card">
+      <!-- Заголовок - рукописный шрифт -->
       <h2 class="venue-title">Место проведения</h2>
-      <div class="venue-subtitle">Ресторан "Времена года"</div>
       
-      <!-- Замените адрес на свой -->
-      <div class="venue-address">
-        г. Москва, ул. Пушкина, д. 10
-      </div>
+      <!-- Единый стиль Forum для всех элементов -->
+      <div class="venue-text">Ресторан "Времена года"</div>
       
-      <!-- Замените ссылку на вашу точку на карте -->
+      <!-- Фото ресторана -->
+      <img src="Изображение 12.jpeg" alt="Ресторан" class="venue-image">
+      
+      <div class="venue-text">г. Москва, ул. Пушкина, д. 10</div>
+      
+      <!-- Кнопка - тот же стиль Forum -->
       <a href="https://yandex.ru/maps/?text=Москва,%20ул.%20Пушкина,%20д.%2010" target="_blank" class="venue-btn">
         Показать на карте
       </a>
@@ -696,15 +719,13 @@
         });
       }
 
-      // 3. ВКЛЮЧЕНИЕ ПРОКРУТКИ (С ИСПРАВЛЕНИЕМ БАГА)
+      // 3. ВКЛЮЧЕНИЕ ПРОКРУТКИ
       function enableScroll() {
         if (scrollEnabled) return;
         scrollEnabled = true;
 
-        // Скрываем штору
         curtain.style.display = "none";
 
-        // Принудительно ставим скролл в самое начало
         requestAnimationFrame(() => {
           window.scrollTo(0, 0);
           
