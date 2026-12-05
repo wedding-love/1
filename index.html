@@ -277,7 +277,6 @@
       max-width: 650px;
     }
 
-    /* ЗАГОЛОВОК — единый размер с "Место проведения" */
     .title-3 {
       font-family: "Sloop ScriptOne", cursive;
       font-size: clamp(36px, 5.5vw, 72px);
@@ -287,7 +286,6 @@
       font-weight: normal;
     }
 
-    /* ТЕКСТ — единый размер с адресом */
     .subtitle-3 {
       font-family: "Forum", serif;
       font-size: clamp(16px, 2vw, 22px);
@@ -314,7 +312,6 @@
       will-change: opacity, transform;
     }
 
-    /* ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА — МЯГКО, БЕЗ РЕЗКОСТИ */
     .fade-up-element {
       opacity: 0;
       transform: translateY(-30px);
@@ -333,12 +330,11 @@
       transform: translateX(0);
     }
 
-    /* Плавные задержки, чтобы все появлялось естественно */
     .section-details.active .title-3 { transition-delay: 0.3s; }
     .section-details.active .subtitle-3 { transition-delay: 1.3s; }
     .section-details.active .date-large-3 { transition-delay: 3.0s; }
 
-    /* ФОТО ШАМПАНСКОГО — БЫСТРЕЕ */
+    /* Фото шампанского */
     .image-side {
       flex: 0 0 48%;
       min-width: 0;
@@ -362,7 +358,6 @@
       opacity: 0;
       transform: translateX(100%);
       
-      /* Ускорили: 1.2 секунды */
       transition: opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1), 
                   transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
       filter: drop-shadow(0 20px 30px rgba(74, 14, 28, 0.15));
@@ -372,7 +367,6 @@
     .section-details.active .glamour-image {
       opacity: 1;
       transform: translateX(0);
-      /* Задержка 2.0с (быстрее чем раньше) */
       transition-delay: 2.0s; 
     }
 
@@ -405,18 +399,22 @@
       z-index: -1;
     }
 
+    /* КАРТОЧКА БЕЗ БЕЛОЙ ОБВОДКИ */
     .venue-card {
       position: relative;
       max-width: 600px;
       width: 100%;
-      background: rgba(252, 251, 249, 0.88); 
+      background: rgba(252, 251, 249, 0.95); /* Сделали чуть плотнее для читаемости */
       backdrop-filter: blur(12px); 
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      
+      /* УБРАЛИ БЕЛУЮ ОБВОДКУ И ЖЕСТКУЮ ТЕНЬ */
+      border: none; 
+      box-shadow: none; 
+      
       border-radius: 20px;
       padding: 50px 40px;
       text-align: center;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
       
       opacity: 0;
       transform: translateY(50px) scale(0.97);
@@ -434,7 +432,6 @@
        ЕДИНЫЕ ШРИФТЫ В БЛОКЕ ЛОКАЦИИ
     ========================================= */
     
-    /* Заголовок — тот же размер, что и "Дорогие близкие" */
     .venue-title {
       font-family: "Sloop ScriptOne", cursive;
       font-size: clamp(36px, 5.5vw, 72px);
@@ -444,7 +441,6 @@
       font-weight: normal;
     }
 
-    /* Единый стиль Forum — тот же размер, что и "С трепетом" */
     .venue-text {
       font-family: "Forum", serif;
       font-size: clamp(16px, 2vw, 22px);
@@ -455,16 +451,24 @@
       margin-bottom: 25px;
     }
 
-    /* ФОТО РЕСТОРАНА — УМЕНЬШЕНО ВДВОЕ (было 400px, стало 200px) */
+    /* ФОТО ЛОКАЦИИ — ГОРИЗОНТАЛЬНОЕ (ОБРЕЗАНО СВЕРХУ И СНИЗУ) */
     .venue-image {
       display: block;
       width: 100%;
-      max-width: 200px;
-      height: auto;
+      max-width: 320px;
+      
+      /* Фиксируем высоту, чтобы сделать фото горизонтальным */
+      height: 140px; 
+      
       margin: 0 auto 30px;
       border-radius: 12px;
-      box-shadow: 0 15px 30px rgba(74, 14, 28, 0.2);
-      object-fit: cover;
+      
+      /* Обрезаем лишнее сверху и снизу */
+      object-fit: cover; 
+      object-position: center; 
+      
+      /* Убрали тень */
+      box-shadow: none; 
       
       opacity: 0;
       transform: translateY(30px) scale(0.95);
@@ -479,7 +483,6 @@
       transition-delay: 1.0s;
     }
 
-    /* Кнопка — тот же стиль Forum */
     .venue-btn {
       display: inline-block;
       position: relative;
@@ -683,7 +686,6 @@
       let curtainOpened = false;
       let scrollEnabled = false;
 
-      // 1. РАЗБИВАЕМ ИМЕНА НА БУКВЫ
       const textElements = document.querySelectorAll(".big-letter, .name-text, .ampersand, .date-text");
       let globalCharIndex = 0;
 
