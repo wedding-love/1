@@ -255,7 +255,6 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      /* Уменьшили высоту, чтобы блок был компактнее */
       min-height: 85vh; 
       background-color: #fcfbf9;
       color: #1a1a1a;
@@ -263,7 +262,6 @@
       flex-direction: row;
       align-items: stretch;
       justify-content: space-between;
-      /* Уменьшили отступы сверху и снизу */
       padding: 6vh 0 6vh 8vw;
       gap: 20px;
       overflow: hidden;
@@ -296,25 +294,33 @@
       letter-spacing: 1px;
     }
 
+    /* ДАТА: Тот же шрифт, без жирности и обводки */
     .date-large-3 {
       font-family: "Sloop ScriptOne", cursive;
       font-size: clamp(100px, 14vw, 200px);
-      font-weight: normal;
+      font-weight: normal; /* Без жирности */
+      -webkit-text-stroke: 0px; /* Без обводки (для вебкит) */
+      text-shadow: none; /* Без тени/обводки */
       color: #4a0e1c;
       letter-spacing: 0.05em;
       border: none;
       padding: 0;
       margin-top: 10px;
       line-height: 1;
+      
+      /* Начальное состояние для анимации слева направо */
+      opacity: 0;
+      transform: translateX(-100px);
+      transition: opacity 2.5s ease, transform 2.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
     /* =========================================
-       ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА (МЕДЛЕННЕЕ)
+       ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА СВЕРХУ ВНИЗ
     ========================================= */
     .fade-up-element {
       opacity: 0;
       transform: translateY(-50px);
-      /* Увеличили время анимации до 2.5 секунд */
       transition: opacity 2.5s ease, transform 2.5s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
@@ -324,13 +330,24 @@
       transform: translateY(0);
     }
 
-    /* Выстроили задержки по порядку: Заголовок -> Текст -> Дата */
+    /* Анимация даты (слева направо) */
+    .section-details.active .date-large-3 {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Выстраиваем задержки по очереди:
+       1. Заголовок (0.2с)
+       2. Текст (1.0с)
+       3. Дата (3.0с) - когда текст уже почти появился
+       4. Фото (5.5с) - когда дата уже выехала
+    */
     .section-details.active .title-3 { transition-delay: 0.2s; }
     .section-details.active .subtitle-3 { transition-delay: 1.0s; }
-    .section-details.active .date-large-3 { transition-delay: 1.8s; }
+    .section-details.active .date-large-3 { transition-delay: 3.0s; }
 
     /* =========================================
-       ФОТОГРАФИЯ — СПРАВА НАЛЕВО (ПОСЛЕ ДАТЫ)
+       ФОТОГРАФИЯ — СПРАВА НАЛЕВО
     ========================================= */
     .image-side {
       flex: 0 0 48%;
@@ -339,13 +356,11 @@
       display: flex;
       align-items: stretch;
       justify-content: flex-end;
-      
-      /* Уменьшили высоту контейнера фото */
       height: 70vh; 
       margin: 0;
       padding: 0;
       overflow: hidden;
-      align-self: center; /* Центрируем фото по высоте блока */
+      align-self: center;
     }
 
     .glamour-image {
@@ -356,8 +371,6 @@
       object-position: right bottom;
       opacity: 0;
       transform: translateX(100%);
-      
-      /* Медленная анимация фото (3 секунды) */
       transition: opacity 3s ease, transform 3s cubic-bezier(0.22, 1, 0.36, 1);
       filter: drop-shadow(0 20px 30px rgba(74, 14, 28, 0.15));
       will-change: opacity, transform;
@@ -366,9 +379,7 @@
     .section-details.active .glamour-image {
       opacity: 1;
       transform: translateX(0);
-      
-      /* Фото начинает выезжать только через 2.5 секунды (после даты) */
-      transition-delay: 2.5s;
+      transition-delay: 5.5s; /* Фото выезжает после появления даты */
     }
 
     /* =========================================
@@ -378,7 +389,7 @@
       .section-details {
         flex-direction: column;
         align-items: stretch;
-        min-height: auto; /* На мобильных высота зависит от контента */
+        min-height: auto;
         padding: 6vh 20px 0;
         gap: 30px;
         justify-content: flex-start;
@@ -401,7 +412,7 @@
       .image-side {
         flex: none;
         width: calc(100% + 40px);
-        height: 45vh; /* Уменьшили на мобильных */
+        height: 45vh;
         height: 45dvh;
         min-height: 300px;
         align-self: flex-end;
@@ -441,7 +452,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html.scrollable, body.scrollable { scroll-behavior: auto; }
-      .fade-up-element, .glamour-image { transition-duration: 0.01ms; }
+      .fade-up-element, .glamour-image, .date-large-3 { transition-duration: 0.01ms; }
     }
   </style>
 </head>
@@ -478,13 +489,16 @@
   <div class="section-details" id="section-details">
     
     <div class="text-side">
+      <!-- Заголовок (падает сверху) -->
       <div class="title-3 fade-up-element">Дорогие близкие и друзья</div>
       
+      <!-- Текст (падает сверху) -->
       <div class="subtitle-3 fade-up-element">
         С трепетом и радостью приглашаем вас разделить с нами один из самых важных и счастливых дней в нашей жизни. Мы будем искренне рады видеть вас на нашем торжестве, посвященном дню создания нашей семьи. Ваше присутствие сделает этот праздник по-настоящему особенным!
       </div>
       
-      <div class="date-large-3 fade-up-element">01.12.2026</div>
+      <!-- Дата (выезжает слева направо) -->
+      <div class="date-large-3">01.12.2026</div>
     </div>
 
     <div class="image-side">
@@ -571,7 +585,7 @@
           }
         });
       }, { 
-        threshold: 0.2, // Срабатывает, когда видно 20% блока
+        threshold: 0.2,
         rootMargin: "0px 0px -5% 0px" 
       });
 
