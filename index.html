@@ -433,17 +433,31 @@
       max-width: 600px;
       width: 100%;
       text-align: center;
+    }
+
+    /* Каждый элемент внутри venue-content появляется отдельно */
+    .venue-content > * {
       opacity: 0;
-      transform: translateX(80px);
-      transition: opacity 2s cubic-bezier(0.25, 0.1, 0.25, 1),
-                  transform 2s cubic-bezier(0.25, 0.1, 0.25, 1);
+      transform: translateX(60px);
+      transition: opacity 1.5s cubic-bezier(0.25, 0.1, 0.25, 1),
+                  transform 1.5s cubic-bezier(0.25, 0.1, 0.25, 1);
       will-change: opacity, transform;
     }
 
-    .section-venue.active .venue-content {
+    .venue-image {
+      transform: translateX(-60px);
+    }
+
+    .section-venue.active .venue-content > * {
       opacity: 1;
       transform: translateX(0);
     }
+
+    .section-venue.active .venue-content > *:nth-child(1) { transition-delay: 0.2s; }
+    .section-venue.active .venue-content > *:nth-child(2) { transition-delay: 0.7s; }
+    .section-venue.active .venue-content > *:nth-child(3) { transition-delay: 1.2s; }
+    .section-venue.active .venue-content > *:nth-child(4) { transition-delay: 1.7s; }
+    .section-venue.active .venue-content > *:nth-child(5) { transition-delay: 2.2s; }
 
     .venue-title {
       font-family: "Forum", serif;
@@ -477,17 +491,6 @@
       background-color: transparent;
       object-fit: cover;
       object-position: center;
-      opacity: 0;
-      transform: translateX(-60px);
-      transition: opacity 1.5s cubic-bezier(0.25, 0.1, 0.25, 1),
-                  transform 1.5s cubic-bezier(0.25, 0.1, 0.25, 1);
-      will-change: opacity, transform;
-    }
-
-    .section-venue.active .venue-image {
-      opacity: 1;
-      transform: translateX(0);
-      transition-delay: 1.0s;
     }
 
     .venue-btn {
@@ -503,7 +506,7 @@
       letter-spacing: 1px;
       border-radius: 0;
       overflow: hidden;
-      transition: all 0.4s ease;
+      transition: color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
       box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
       border: 1px solid #f7e7ce;
     }
@@ -569,6 +572,16 @@
       line-height: 1.2;
       position: relative;
       z-index: 2;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+                  transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+      will-change: opacity, transform;
+    }
+
+    .section-program.active .program-title {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .program-columns {
@@ -621,19 +634,18 @@
     }
 
     /* =========================================
-       ШЕСТОЙ БЛОК — ДРЕСС-КОД (на белом фоне)
+       ШЕСТОЙ БЛОК — ДРЕСС-КОД
     ========================================= */
     .section-dresscode {
       position: relative;
       z-index: 1;
       width: 100%;
       background-color: #fcfbf9;
-      padding: 8vh 20px 10vh;
+      padding: 0 0 10vh;   /* нет отступов сверху/по бокам — фото идёт от края до края */
       overflow: hidden;
       isolation: isolate;
     }
 
-    /* Те же золотые звёздочки, что в «Программе дня» */
     .section-dresscode::after {
       content: "";
       position: absolute;
@@ -650,40 +662,37 @@
       z-index: 0;
     }
 
-    .dresscode-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Декор перед заголовком (бусы) — на всю ширину экрана */
-    .dresscode-bow {
+    /* ===== ФОТО МОЛОДЫХ — во всю ширину, от края до края, без отступов ===== */
+    .dresscode-photo {
       display: block;
-      width: 100vw;
-      max-width: 100vw;
-      height: clamp(120px, 20vh, 240px);
-      margin-top: -8vh;                /* вытягиваем к верхнему краю секции */
-      margin-left: calc(-50vw + 50%);   /* убираем боковые отступы контейнера */
-      margin-right: calc(-50vw + 50%);
-      margin-bottom: 40px;
+      width: 100%;
+      height: clamp(240px, 48vh, 560px);
       object-fit: cover;
       object-position: center;
+      margin: 0 0 50px 0;
       opacity: 0;
-      transform: translateX(-100%);     /* старт — за левым краем */
-      transition: opacity 1.6s cubic-bezier(0.25, 0.1, 0.25, 1),
-                  transform 1.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+      transform: translateX(-100%);
+      transition: opacity 1.8s cubic-bezier(0.25, 0.1, 0.25, 1),
+                  transform 1.8s cubic-bezier(0.25, 0.1, 0.25, 1);
       will-change: opacity, transform;
       position: relative;
       z-index: 1;
     }
 
-    .section-dresscode.active .dresscode-bow {
+    .section-dresscode.active .dresscode-photo {
       opacity: 1;
       transform: translateX(0);
     }
 
-    /* Заголовок и текст появляются ПОСЛЕ бус */
+    .dresscode-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Заголовок и текст появляются ПОСЛЕ фото */
     .dresscode-title,
     .dresscode-text {
       opacity: 0;
@@ -727,7 +736,7 @@
       transition-delay: 1.9s;
     }
 
-    /* 70 / 30 — слайдер слева, столбик оттенков справа, всегда в одну строку */
+    /* Слайдер + палитра */
     .dresscode-content {
       display: flex;
       flex-wrap: nowrap;
@@ -748,7 +757,6 @@
       transition-delay: 2.5s;
     }
 
-    /* Слайдер — 70 частей строки */
     .dresscode-slider-area {
       flex: 70 1 0;
       min-width: 0;
@@ -794,7 +802,6 @@
       pointer-events: none;
     }
 
-    /* Тонкие стрелки — тёмные под белый фон */
     .dresscode-arrow {
       flex: 0 0 auto;
       width: 32px;
@@ -830,7 +837,7 @@
       cursor: default;
     }
 
-    /* Столбик 4 оттенков — 30 частей строки, во всю высоту слайдера */
+    /* Палитра из 4 оттенков — каждый выезжает справа отдельно */
     .dresscode-palette {
       flex: 30 1 0;
       min-width: 0;
@@ -847,6 +854,23 @@
       padding: 2px;
       object-fit: cover;
       display: block;
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      will-change: opacity, transform;
+    }
+
+    .section-dresscode.active .dresscode-swatch:nth-child(1) {
+      opacity: 1; transform: translateX(0); transition-delay: 3.0s;
+    }
+    .section-dresscode.active .dresscode-swatch:nth-child(2) {
+      opacity: 1; transform: translateX(0); transition-delay: 3.2s;
+    }
+    .section-dresscode.active .dresscode-swatch:nth-child(3) {
+      opacity: 1; transform: translateX(0); transition-delay: 3.4s;
+    }
+    .section-dresscode.active .dresscode-swatch:nth-child(4) {
+      opacity: 1; transform: translateX(0); transition-delay: 3.6s;
     }
 
     /* =========================================
@@ -919,9 +943,13 @@
       .program-column {
         gap: 40px;
       }
+
+      .dresscode-photo {
+        height: clamp(220px, 42vh, 420px);
+        margin-bottom: 40px;
+      }
     }
 
-    /* На узких экранах палитра остаётся СПРАВА от слайдера */
     @media (max-width: 600px) {
       .dresscode-content {
         gap: 10px;
@@ -963,11 +991,14 @@
 
     @media (prefers-reduced-motion: reduce) {
       html.scrollable, body.scrollable { scroll-behavior: auto; }
-      .fade-up-element, .glamour-image, .date-large-3, .venue-content, .venue-image, .program-item, .dresscode-content,
-      .dresscode-bow, .dresscode-title, .dresscode-text {
+      .fade-up-element, .glamour-image, .date-large-3,
+      .venue-content > *, .program-title, .program-item,
+      .dresscode-photo, .dresscode-title, .dresscode-text,
+      .dresscode-content, .dresscode-swatch {
         transition-duration: 0.01ms;
       }
-      .section-details::before, .section-details::after, .section-program::after, .section-dresscode::after {
+      .section-details::before, .section-details::after,
+      .section-program::after, .section-dresscode::after {
         animation: none;
       }
     }
@@ -1068,8 +1099,10 @@
 
   <!-- БЛОК ДРЕСС-КОД -->
   <section class="section-dresscode" id="section-dresscode">
+    <!-- Фото молодых — во всю ширину, без отступов, выезжает слева -->
+    <img src="Изображение 92.jpeg" alt="Молодые" class="dresscode-photo">
+
     <div class="dresscode-inner">
-      <img src="Бордовые бархатные бусы со скриками сияния-Photoroom.png" alt="" class="dresscode-bow">
       <h2 class="dresscode-title">Дресс-код</h2>
       <p class="dresscode-text">
         Мы будем признательны, если вы поддержите стилистику нашего праздника и выберете наряды в предложенной цветовой гамме.
@@ -1117,6 +1150,7 @@
       const curtain = document.getElementById("curtain");
       const sectionDetails = document.getElementById("section-details");
       const sectionVenue = document.getElementById("section-venue");
+      const sectionProgram = document.getElementById("section-program");
       const sectionDresscode = document.getElementById("section-dresscode");
 
       let curtainOpened = false;
@@ -1194,6 +1228,16 @@
         });
       }, { threshold: 0.3, rootMargin: "0px 0px -5% 0px" });
       observerVenue.observe(sectionVenue);
+
+      const observerProgram = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observerProgram.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      observerProgram.observe(sectionProgram);
 
       const observerDresscode = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
