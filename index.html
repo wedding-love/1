@@ -249,7 +249,7 @@
     }
 
     /* =========================================
-       ТРЕТИЙ БЛОК — БЕЛЫЙ ФОН (ЗВЕЗДОЧКИ)
+       ТРЕТИЙ БЛОК — БЕЛЫЙ ФОН
     ========================================= */
     .section-details {
       position: relative;
@@ -257,7 +257,7 @@
       width: 100%;
       min-height: 85vh; 
       background-color: #fcfbf9;
-      color: #1a1a1a;
+      color: #4a0e1c; /* весь текст бордовый */
       display: flex;
       flex-direction: row;
       align-items: stretch;
@@ -267,7 +267,7 @@
       overflow: hidden;
     }
 
-    /* МЯГКОЕ СВЕЧЕНИЕ НА ФОНЕ */
+    /* Звездочки на фоне */
     .section-details::before {
       content: "";
       position: absolute;
@@ -281,7 +281,6 @@
       z-index: 0;
     }
 
-    /* МЕРЦАЮЩИЕ ЗВЕЗДОЧКИ (СИЯШКИ) */
     .section-details::after {
       content: "";
       position: absolute;
@@ -305,7 +304,6 @@
       100% { opacity: 1; transform: scale(1.1); }
     }
 
-    /* Анимация мерцания звездочек */
     @keyframes twinkleStars {
       0% { opacity: 0.2; }
       50% { opacity: 0.8; }
@@ -337,7 +335,7 @@
       font-family: "Forum", serif;
       font-size: clamp(16px, 2vw, 22px);
       line-height: 1.6;
-      color: #333;
+      color: #4a0e1c; /* бордовый */
       margin-bottom: 30px;
       letter-spacing: 1px;
       font-weight: 400;
@@ -359,9 +357,10 @@
       will-change: opacity, transform;
     }
 
+    /* Анимация появления текста сбоку */
     .fade-up-element {
       opacity: 0;
-      transform: translateY(-30px);
+      transform: translateX(-60px);
       transition: opacity 2s cubic-bezier(0.25, 0.1, 0.25, 1), 
                   transform 2s cubic-bezier(0.25, 0.1, 0.25, 1);
       will-change: opacity, transform;
@@ -369,7 +368,7 @@
 
     .section-details.active .fade-up-element {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateX(0);
     }
 
     .section-details.active .date-large-3 {
@@ -405,7 +404,6 @@
       object-position: right bottom;
       opacity: 0;
       transform: translateX(100%);
-      
       transition: opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1), 
                   transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
       filter: drop-shadow(0 20px 30px rgba(74, 14, 28, 0.15));
@@ -429,13 +427,11 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      
       background-image: url("Изображение 80.jpeg");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
       background-attachment: fixed; 
-      
       isolation: isolate;
     }
 
@@ -452,9 +448,8 @@
       max-width: 600px;
       width: 100%;
       text-align: center;
-      
       opacity: 0;
-      transform: translateY(50px) scale(0.97);
+      transform: translateX(80px); /* появляется справа */
       transition: opacity 2s cubic-bezier(0.25, 0.1, 0.25, 1), 
                   transform 2s cubic-bezier(0.25, 0.1, 0.25, 1);
       will-change: opacity, transform;
@@ -462,7 +457,7 @@
 
     .section-venue.active .venue-content {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateX(0);
     }
 
     .venue-title {
@@ -486,24 +481,21 @@
       text-shadow: 0 1px 5px rgba(0,0,0,0.5);
     }
 
-    /* ФОТО ЛОКАЦИИ: увеличено, приподнято, с тонкой рамкой */
+    /* Фото локации: увеличено, прямоугольное, с рамкой */
     .venue-image {
       display: block;
       width: 100%;
-      max-width: 380px; /* Чуть больше */
-      height: 160px; /* Чуть больше */
-      margin: -10px auto 25px; /* Приподняли вверх */
-      
-      /* Тонкая-тонкая рамка */
+      max-width: 450px; 
+      height: 300px; 
+      margin: -10px auto 25px; 
       border: 1px solid rgba(247, 231, 206, 0.5); 
-      padding: 4px; /* Отступ от рамки до фото */
+      padding: 4px;
       background-color: transparent;
-      
       object-fit: cover; 
       object-position: center; 
       
       opacity: 0;
-      transform: translateY(30px) scale(0.95);
+      transform: translateX(-60px); /* появляется слева */
       transition: opacity 1.5s cubic-bezier(0.25, 0.1, 0.25, 1), 
                   transform 1.5s cubic-bezier(0.25, 0.1, 0.25, 1);
       will-change: opacity, transform;
@@ -511,11 +503,10 @@
 
     .section-venue.active .venue-image {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateX(0);
       transition-delay: 1.0s;
     }
 
-    /* Кнопка с острыми краями */
     .venue-btn {
       display: inline-block;
       position: relative;
@@ -527,12 +518,11 @@
       text-decoration: none;
       letter-spacing: 1px;
       font-weight: 400;
-      
-      border-radius: 0; /* Острые края */
+      border-radius: 0; 
       overflow: hidden;
       transition: all 0.4s ease;
       box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-      border: 1px solid #f7e7ce; /* Тонкая обводка */
+      border: 1px solid #f7e7ce; 
     }
 
     .venue-btn::before {
@@ -613,8 +603,11 @@
       .section-venue {
         padding: 8vh 15px;
       }
+      
       .venue-image {
-        margin-top: 0; /* На мобильных убираем отрицательный отступ */
+        height: 220px; /* поменьше на мобильных */
+        max-width: 100%;
+        margin-top: 0;
       }
     }
 
@@ -669,7 +662,7 @@
     </div>
   </div>
 
-  <!-- БЕЛЫЙ БЛОК С ЗВЕЗДОЧКАМИ -->
+  <!-- БЕЛЫЙ БЛОК С ТЕКСТОМ -->
   <div class="section-details" id="section-details">
     
     <div class="text-side">
@@ -696,7 +689,6 @@
       
       <div class="venue-text">Ресторан "Времена года"</div>
       
-      <!-- Заменено фото, добавлена рамка, приподнято -->
       <img src="Изображение 83.jpeg" alt="Ресторан" class="venue-image">
       
       <div class="venue-text">г. Москва, ул. Пушкина, д. 10</div>
