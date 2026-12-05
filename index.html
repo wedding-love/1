@@ -277,14 +277,17 @@
       max-width: 650px;
     }
 
+    /* ЗАГОЛОВОК — единый размер с "Место проведения" */
     .title-3 {
       font-family: "Sloop ScriptOne", cursive;
       font-size: clamp(36px, 5.5vw, 72px);
       color: #4a0e1c;
-      margin-bottom: 15px;
+      margin-bottom: 20px;
       line-height: 1.1;
+      font-weight: normal;
     }
 
+    /* ТЕКСТ — единый размер с адресом */
     .subtitle-3 {
       font-family: "Forum", serif;
       font-size: clamp(16px, 2vw, 22px);
@@ -292,32 +295,31 @@
       color: #333;
       margin-bottom: 30px;
       letter-spacing: 1px;
+      font-weight: 400;
     }
 
     .date-large-3 {
       font-family: "Sloop ScriptOne", cursive;
       font-size: clamp(100px, 14vw, 200px);
       font-weight: normal;
-      -webkit-text-stroke: 0px;
-      text-shadow: none;
       color: #4a0e1c;
       letter-spacing: 0.05em;
-      border: none;
-      padding: 0;
       margin-top: 10px;
       line-height: 1;
       
       opacity: 0;
       transform: translateX(-100px);
-      transition: opacity 2.5s ease-out, transform 2.5s ease-out;
+      transition: opacity 1.8s cubic-bezier(0.25, 0.1, 0.25, 1), 
+                  transform 1.8s cubic-bezier(0.25, 0.1, 0.25, 1);
       will-change: opacity, transform;
     }
 
+    /* ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА — МЯГКО, БЕЗ РЕЗКОСТИ */
     .fade-up-element {
       opacity: 0;
-      transform: translateY(-40px);
-      /* Плавный ease-out вместо резкого cubic-bezier */
-      transition: opacity 2.5s ease-out, transform 2.5s ease-out;
+      transform: translateY(-30px);
+      transition: opacity 2s cubic-bezier(0.25, 0.1, 0.25, 1), 
+                  transform 2s cubic-bezier(0.25, 0.1, 0.25, 1);
       will-change: opacity, transform;
     }
 
@@ -331,10 +333,12 @@
       transform: translateX(0);
     }
 
-    .section-details.active .title-3 { transition-delay: 0.2s; }
-    .section-details.active .subtitle-3 { transition-delay: 1.0s; }
+    /* Плавные задержки, чтобы все появлялось естественно */
+    .section-details.active .title-3 { transition-delay: 0.3s; }
+    .section-details.active .subtitle-3 { transition-delay: 1.3s; }
     .section-details.active .date-large-3 { transition-delay: 3.0s; }
 
+    /* ФОТО ШАМПАНСКОГО — БЫСТРЕЕ */
     .image-side {
       flex: 0 0 48%;
       min-width: 0;
@@ -358,7 +362,9 @@
       opacity: 0;
       transform: translateX(100%);
       
-      transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+      /* Ускорили: 1.2 секунды */
+      transition: opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1), 
+                  transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
       filter: drop-shadow(0 20px 30px rgba(74, 14, 28, 0.15));
       will-change: opacity, transform;
     }
@@ -366,7 +372,8 @@
     .section-details.active .glamour-image {
       opacity: 1;
       transform: translateX(0);
-      transition-delay: 2.5s; 
+      /* Задержка 2.0с (быстрее чем раньше) */
+      transition-delay: 2.0s; 
     }
 
     /* =========================================
@@ -381,7 +388,6 @@
       justify-content: center;
       align-items: center;
       
-      /* Фон блока - Изображение 80.jpeg */
       background-image: url("Изображение 80.jpeg");
       background-position: center;
       background-size: cover;
@@ -413,9 +419,9 @@
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
       
       opacity: 0;
-      transform: translateY(60px) scale(0.96);
-      /* Плавный ease-out, 1.8 секунды */
-      transition: opacity 1.8s ease-out, transform 1.8s ease-out;
+      transform: translateY(50px) scale(0.97);
+      transition: opacity 2s cubic-bezier(0.25, 0.1, 0.25, 1), 
+                  transform 2s cubic-bezier(0.25, 0.1, 0.25, 1);
       will-change: opacity, transform;
     }
 
@@ -426,11 +432,9 @@
 
     /* =========================================
        ЕДИНЫЕ ШРИФТЫ В БЛОКЕ ЛОКАЦИИ
-       (Только 2 шрифта: Sloop для заголовка, Forum для остального)
-       Все Forum-элементы: одинаковый размер, цвет, вес, отступы
     ========================================= */
     
-    /* Заголовок — рукописный (как "Дорогие близкие") */
+    /* Заголовок — тот же размер, что и "Дорогие близкие" */
     .venue-title {
       font-family: "Sloop ScriptOne", cursive;
       font-size: clamp(36px, 5.5vw, 72px);
@@ -440,7 +444,7 @@
       font-weight: normal;
     }
 
-    /* Единый стиль для Forum-текста (подзаголовок, адрес, кнопка) */
+    /* Единый стиль Forum — тот же размер, что и "С трепетом" */
     .venue-text {
       font-family: "Forum", serif;
       font-size: clamp(16px, 2vw, 22px);
@@ -448,15 +452,14 @@
       line-height: 1.6;
       letter-spacing: 1px;
       font-weight: 400;
-      text-transform: uppercase;
       margin-bottom: 25px;
     }
 
-    /* Фото ресторана внутри карточки */
+    /* ФОТО РЕСТОРАНА — УМЕНЬШЕНО ВДВОЕ (было 400px, стало 200px) */
     .venue-image {
       display: block;
       width: 100%;
-      max-width: 400px;
+      max-width: 200px;
       height: auto;
       margin: 0 auto 30px;
       border-radius: 12px;
@@ -464,16 +467,16 @@
       object-fit: cover;
       
       opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+      transform: translateY(30px) scale(0.95);
+      transition: opacity 1.5s cubic-bezier(0.25, 0.1, 0.25, 1), 
+                  transform 1.5s cubic-bezier(0.25, 0.1, 0.25, 1);
       will-change: opacity, transform;
     }
 
     .section-venue.active .venue-image {
       opacity: 1;
-      transform: translateY(0);
-      /* Появление фото после заголовка и текста */
-      transition-delay: 0.8s;
+      transform: translateY(0) scale(1);
+      transition-delay: 1.0s;
     }
 
     /* Кнопка — тот же стиль Forum */
@@ -486,7 +489,6 @@
       color: #fff;
       background-color: #4a0e1c;
       text-decoration: none;
-      text-transform: uppercase;
       letter-spacing: 1px;
       font-weight: 400;
       border-radius: 50px;
@@ -494,7 +496,6 @@
       transition: all 0.4s ease;
       box-shadow: 0 10px 20px rgba(74, 14, 28, 0.2);
       border: 2px solid #4a0e1c;
-      margin-bottom: 0;
     }
 
     .venue-btn::before {
@@ -517,11 +518,6 @@
 
     .venue-btn:hover::before {
       width: 100%;
-    }
-
-    /* Убираем лишний отступ у последнего Forum-элемента */
-    .venue-card .venue-text:last-of-type {
-      margin-bottom: 30px;
     }
 
     /* =========================================
@@ -656,18 +652,14 @@
   <div class="section-venue" id="section-venue">
     
     <div class="venue-card">
-      <!-- Заголовок - рукописный шрифт -->
       <h2 class="venue-title">Место проведения</h2>
       
-      <!-- Единый стиль Forum для всех элементов -->
       <div class="venue-text">Ресторан "Времена года"</div>
       
-      <!-- Фото ресторана -->
       <img src="Изображение 12.jpeg" alt="Ресторан" class="venue-image">
       
       <div class="venue-text">г. Москва, ул. Пушкина, д. 10</div>
       
-      <!-- Кнопка - тот же стиль Forum -->
       <a href="https://yandex.ru/maps/?text=Москва,%20ул.%20Пушкина,%20д.%2010" target="_blank" class="venue-btn">
         Показать на карте
       </a>
@@ -677,7 +669,6 @@
 
   <!-- JAVASCRIPT -->
   <script>
-    // Отключаем автоматическое восстановление скролла браузером
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
@@ -711,7 +702,6 @@
         });
       });
 
-      // 2. АНИМАЦИЯ ИМЕН
       function animateLetters() {
         const chars = document.querySelectorAll(".char");
         chars.forEach((char) => {
@@ -719,29 +709,22 @@
         });
       }
 
-      // 3. ВКЛЮЧЕНИЕ ПРОКРУТКИ
       function enableScroll() {
         if (scrollEnabled) return;
         scrollEnabled = true;
-
         curtain.style.display = "none";
-
         requestAnimationFrame(() => {
           window.scrollTo(0, 0);
-          
           html.classList.add("scrollable");
           body.classList.add("scrollable");
-
           setTimeout(() => { animateLetters(); }, 300);
         });
       }
 
-      // 4. ОТКРЫТИЕ ШТОРЫ
       curtain.addEventListener("click", () => {
         if (curtainOpened) return;
         curtainOpened = true;
         curtain.classList.add("opened");
-
         setTimeout(() => {
           if (!scrollEnabled) enableScroll();
         }, 4500);
@@ -753,7 +736,6 @@
         enableScroll();
       });
 
-      // 5. АНИМАЦИЯ БЕЛОГО БЛОКА ПРИ ВИДИМОСТИ
       const observerDetails = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -765,7 +747,6 @@
 
       observerDetails.observe(sectionDetails);
 
-      // 6. АНИМАЦИЯ БЛОКА С ЛОКАЦИЕЙ ПРИ ВИДИМОСТИ
       const observerVenue = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -776,7 +757,6 @@
       }, { threshold: 0.3, rootMargin: "0px 0px -5% 0px" });
 
       observerVenue.observe(sectionVenue);
-
     });
   </script>
 
