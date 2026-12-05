@@ -676,9 +676,10 @@
       text-shadow: 0 1px 5px rgba(0,0,0,0.5);
     }
 
+    /* 70 / 30 — слайдер и столбик оттенков */
     .dresscode-content {
       display: flex;
-      gap: 30px;
+      gap: 20px;
       align-items: stretch;
       justify-content: center;
       opacity: 0;
@@ -693,15 +694,14 @@
       transform: translateY(0);
     }
 
-    /* Слайдер */
+    /* Слайдер — 70 частей строки */
     .dresscode-slider-area {
-      flex: 1 1 auto;
+      flex: 70 1 0;
       min-width: 0;
-      max-width: 640px;
       position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .dresscode-slider {
@@ -757,13 +757,8 @@
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .dresscode-arrow:hover {
-      opacity: 1;
-    }
-
-    .dresscode-arrow:active {
-      transform: scale(0.92);
-    }
+    .dresscode-arrow:hover { opacity: 1; }
+    .dresscode-arrow:active { transform: scale(0.92); }
 
     .dresscode-arrow svg {
       display: block;
@@ -781,14 +776,13 @@
       cursor: default;
     }
 
-    /* Столбик оттенков — растягивается на высоту слайдера */
+    /* Столбик 4 оттенков — 30 частей строки, во всю высоту слайдера */
     .dresscode-palette {
-      flex: 0 0 auto;
+      flex: 30 1 0;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 0;
-      align-self: stretch;
-      width: 70px;
+      gap: 6px;
     }
 
     .dresscode-swatch {
@@ -799,10 +793,6 @@
       padding: 2px;
       object-fit: cover;
       display: block;
-    }
-
-    .dresscode-swatch + .dresscode-swatch {
-      margin-top: 6px;
     }
 
     /* =========================================
@@ -875,32 +865,31 @@
       .program-column {
         gap: 40px;
       }
+    }
 
+    /* Мобилка: слайдер сверху, 4 оттенка горизонтальной полоской снизу */
+    @media (max-width: 768px) {
       .dresscode-content {
         flex-direction: column;
-        gap: 25px;
+        gap: 20px;
       }
 
       .dresscode-slider-area {
+        flex: 0 0 auto;
         width: 100%;
-        max-width: 100%;
       }
 
       .dresscode-palette {
+        flex: 0 0 auto;
         flex-direction: row;
-        align-self: auto;
         width: 100%;
         height: 70px;
-        gap: 10px;
+        gap: 8px;
       }
 
       .dresscode-swatch {
         flex: 1 1 0;
         height: 100%;
-      }
-
-      .dresscode-swatch + .dresscode-swatch {
-        margin-top: 0;
       }
     }
 
@@ -918,7 +907,7 @@
       .program-time { font-size: 22px; }
       .program-name { font-size: 12px; }
       .dresscode-arrow { width: 26px; height: 26px; }
-      .dresscode-palette { height: 56px; }
+      .dresscode-palette { height: 60px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1034,7 +1023,7 @@
       </p>
 
       <div class="dresscode-content">
-        <!-- Слайдер со стрелками -->
+        <!-- Слайдер со стрелками — 70% -->
         <div class="dresscode-slider-area">
           <button class="dresscode-arrow" id="dresscode-prev" type="button" aria-label="Предыдущее фото">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>
@@ -1052,7 +1041,7 @@
           </button>
         </div>
 
-        <!-- Столбик оттенков на всю высоту слайдера -->
+        <!-- Столбик 4 оттенков — 30%, на всю высоту слайдера -->
         <div class="dresscode-palette">
           <img src="Изображение 84.jpeg" alt="Оттенок 1" class="dresscode-swatch">
           <img src="Изображение 87.jpeg" alt="Оттенок 2" class="dresscode-swatch">
@@ -1207,7 +1196,6 @@
         prevBtn.addEventListener("click", () => goTo(current - 1));
         nextBtn.addEventListener("click", () => goTo(current + 1));
 
-        // Синхронизация при ручном свайпе
         let scrollTimeout = null;
         dressSlider.addEventListener("scroll", () => {
           if (scrollTimeout) clearTimeout(scrollTimeout);
