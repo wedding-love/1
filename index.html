@@ -249,7 +249,7 @@
     }
 
     /* =========================================
-       ТРЕТИЙ БЛОК — БЕЛЫЙ ФОН (ТЕКСТ)
+       ТРЕТИЙ БЛОК — БЕЛЫЙ ФОН (ТЕКСТ + МЕРЦАНИЕ)
     ========================================= */
     .section-details {
       position: relative;
@@ -267,6 +267,52 @@
       overflow: hidden;
     }
 
+    /* ЭФФЕКТ ДОРОГОГО МЕРЦАНИЯ (Золотое свечение) */
+    .section-details::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: 
+        radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 70% 70%, rgba(212, 175, 55, 0.04) 0%, transparent 40%);
+      animation: shimmerGlow 12s infinite alternate ease-in-out;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ЭФФЕКТ ПАРЯЩИХ ЗОЛОТЫХ ИСКР */
+    .section-details::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        radial-gradient(circle 2px at 10% 20%, #d4af37 100%, transparent),
+        radial-gradient(circle 1.5px at 30% 60%, #d4af37 100%, transparent),
+        radial-gradient(circle 2px at 50% 15%, #d4af37 100%, transparent),
+        radial-gradient(circle 1.5px at 70% 45%, #d4af37 100%, transparent),
+        radial-gradient(circle 2px at 90% 80%, #d4af37 100%, transparent),
+        radial-gradient(circle 1px at 40% 85%, #d4af37 100%, transparent),
+        radial-gradient(circle 2px at 80% 10%, #d4af37 100%, transparent);
+      background-size: 250px 250px;
+      animation: sparkleFloat 15s linear infinite;
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes shimmerGlow {
+      0% { opacity: 0.3; transform: scale(0.9) rotate(0deg); }
+      100% { opacity: 1; transform: scale(1.1) rotate(5deg); }
+    }
+
+    @keyframes sparkleFloat {
+      0% { background-position: 0 0; }
+      100% { background-position: 250px 250px; }
+    }
+
     .text-side {
       flex: 1;
       min-width: 0;
@@ -275,6 +321,8 @@
       align-items: flex-start;
       justify-content: center;
       max-width: 650px;
+      position: relative;
+      z-index: 1; /* Текст поверх мерцания */
     }
 
     .title-3 {
@@ -347,6 +395,7 @@
       padding: 0;
       overflow: hidden;
       align-self: center;
+      z-index: 1; /* Поверх мерцания */
     }
 
     .glamour-image {
@@ -371,7 +420,7 @@
     }
 
     /* =========================================
-       ЧЕТВЕРТЫЙ БЛОК — МЕСТО ПРОВЕДЕНИЯ
+       ЧЕТВЕРТЫЙ БЛОК — МЕСТО ПРОВЕДЕНИЯ (БЕЗ БЕЛОЙ КАРТОЧКИ)
     ========================================= */
     .section-venue {
       position: relative;
@@ -391,29 +440,20 @@
       isolation: isolate;
     }
 
+    /* Затемнение фона, чтобы светлый текст читался */
     .section-venue::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: rgba(24, 5, 9, 0.5);
+      background: rgba(24, 5, 9, 0.6); 
       z-index: -1;
     }
 
-    /* КАРТОЧКА БЕЗ БЕЛОЙ ОБВОДКИ */
-    .venue-card {
+    /* Контейнер без фона и обводки */
+    .venue-content {
       position: relative;
       max-width: 600px;
       width: 100%;
-      background: rgba(252, 251, 249, 0.95); /* Сделали чуть плотнее для читаемости */
-      backdrop-filter: blur(12px); 
-      -webkit-backdrop-filter: blur(12px);
-      
-      /* УБРАЛИ БЕЛУЮ ОБВОДКУ И ЖЕСТКУЮ ТЕНЬ */
-      border: none; 
-      box-shadow: none; 
-      
-      border-radius: 20px;
-      padding: 50px 40px;
       text-align: center;
       
       opacity: 0;
@@ -423,52 +463,45 @@
       will-change: opacity, transform;
     }
 
-    .section-venue.active .venue-card {
+    .section-venue.active .venue-content {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
 
-    /* =========================================
-       ЕДИНЫЕ ШРИФТЫ В БЛОКЕ ЛОКАЦИИ
-    ========================================= */
+    /* ШРИФТЫ ДЛЯ МЕСТА ПРОВЕДЕНИЯ (Светлый текст на темном фоне) */
     
     .venue-title {
       font-family: "Sloop ScriptOne", cursive;
       font-size: clamp(36px, 5.5vw, 72px);
-      color: #4a0e1c;
+      color: #f7e7ce; /* Сливочно-золотистый */
       margin-bottom: 25px;
       line-height: 1.1;
       font-weight: normal;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
     }
 
     .venue-text {
       font-family: "Forum", serif;
       font-size: clamp(16px, 2vw, 22px);
-      color: #333;
+      color: #e8dccc; /* Светло-кремовый */
       line-height: 1.6;
       letter-spacing: 1px;
       font-weight: 400;
       margin-bottom: 25px;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.5);
     }
 
-    /* ФОТО ЛОКАЦИИ — ГОРИЗОНТАЛЬНОЕ (ОБРЕЗАНО СВЕРХУ И СНИЗУ) */
+    /* ФОТО ЛОКАЦИИ */
     .venue-image {
       display: block;
       width: 100%;
       max-width: 320px;
-      
-      /* Фиксируем высоту, чтобы сделать фото горизонтальным */
       height: 140px; 
-      
       margin: 0 auto 30px;
       border-radius: 12px;
-      
-      /* Обрезаем лишнее сверху и снизу */
       object-fit: cover; 
       object-position: center; 
-      
-      /* Убрали тень */
-      box-shadow: none; 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4); 
       
       opacity: 0;
       transform: translateY(30px) scale(0.95);
@@ -483,22 +516,23 @@
       transition-delay: 1.0s;
     }
 
+    /* Кнопка (прозрачная с золотой обводкой) */
     .venue-btn {
       display: inline-block;
       position: relative;
       padding: 15px 40px;
       font-family: "Forum", serif;
       font-size: clamp(16px, 2vw, 22px);
-      color: #fff;
-      background-color: #4a0e1c;
+      color: #f7e7ce;
+      background-color: transparent;
       text-decoration: none;
       letter-spacing: 1px;
       font-weight: 400;
       border-radius: 50px;
       overflow: hidden;
       transition: all 0.4s ease;
-      box-shadow: 0 10px 20px rgba(74, 14, 28, 0.2);
-      border: 2px solid #4a0e1c;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      border: 2px solid #f7e7ce;
     }
 
     .venue-btn::before {
@@ -508,15 +542,15 @@
       left: 0;
       width: 0%;
       height: 100%;
-      background-color: #fcfbf9;
+      background-color: #f7e7ce;
       transition: width 0.4s ease-out;
       z-index: -1;
     }
 
     .venue-btn:hover {
-      color: #4a0e1c;
+      color: #4a0e1c; /* Текст становится бордовым */
       transform: translateY(-3px);
-      box-shadow: 0 15px 30px rgba(74, 14, 28, 0.3);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
     }
 
     .venue-btn:hover::before {
@@ -579,9 +613,6 @@
       .section-venue {
         padding: 8vh 15px;
       }
-      .venue-card {
-        padding: 30px 20px;
-      }
     }
 
     @media (max-width: 380px) {
@@ -597,8 +628,11 @@
 
     @media (prefers-reduced-motion: reduce) {
       html.scrollable, body.scrollable { scroll-behavior: auto; }
-      .fade-up-element, .glamour-image, .date-large-3, .venue-card, .venue-image { 
+      .fade-up-element, .glamour-image, .date-large-3, .venue-content, .venue-image { 
         transition-duration: 0.01ms; 
+      }
+      .section-details::before, .section-details::after {
+        animation: none;
       }
     }
   </style>
@@ -632,7 +666,7 @@
     </div>
   </div>
 
-  <!-- БЕЛЫЙ БЛОК -->
+  <!-- БЕЛЫЙ БЛОК С МЕРЦАНИЕМ -->
   <div class="section-details" id="section-details">
     
     <div class="text-side">
@@ -651,10 +685,11 @@
 
   </div>
 
-  <!-- БЛОК МЕСТО ПРОВЕДЕНИЯ -->
+  <!-- БЛОК МЕСТО ПРОВЕДЕНИЯ (Без белой подложки) -->
   <div class="section-venue" id="section-venue">
     
-    <div class="venue-card">
+    <!-- Изменен класс с venue-card на venue-content (прозрачный фон) -->
+    <div class="venue-content">
       <h2 class="venue-title">Место проведения</h2>
       
       <div class="venue-text">Ресторан "Времена года"</div>
