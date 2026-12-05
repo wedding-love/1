@@ -646,7 +646,7 @@
     }
 
     .dresscode-inner {
-      max-width: 1100px;
+      max-width: 1000px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
@@ -658,15 +658,28 @@
       font-size: clamp(32px, 4vw, 48px);
       color: #f7e7ce;
       text-align: center;
-      margin-bottom: 50px;
+      margin-bottom: 20px;
       line-height: 1.2;
       text-shadow: 0 2px 10px rgba(0,0,0,0.5);
     }
 
+    .dresscode-text {
+      font-family: "Forum", serif;
+      font-weight: 400;
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: #e8dccc;
+      text-align: center;
+      line-height: 1.6;
+      letter-spacing: 1px;
+      max-width: 700px;
+      margin: 0 auto 50px;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.5);
+    }
+
     .dresscode-content {
       display: flex;
-      gap: 40px;
-      align-items: center;
+      gap: 30px;
+      align-items: stretch;
       justify-content: center;
       opacity: 0;
       transform: translateY(30px);
@@ -680,11 +693,15 @@
       transform: translateY(0);
     }
 
-    .dresscode-slider-wrapper {
+    /* Слайдер */
+    .dresscode-slider-area {
       flex: 1 1 auto;
       min-width: 0;
       max-width: 640px;
       position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .dresscode-slider {
@@ -694,25 +711,20 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       touch-action: pan-x;
-      cursor: grab;
       -ms-overflow-style: none;
       scrollbar-width: none;
       user-select: none;
       -webkit-user-select: none;
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .dresscode-slider::-webkit-scrollbar {
       display: none;
     }
 
-    .dresscode-slider.dragging {
-      cursor: grabbing;
-      scroll-behavior: auto;
-      scroll-snap-type: none;
-    }
-
     .dresscode-slide {
-      flex: 0 0 78%;
+      flex: 0 0 100%;
       scroll-snap-align: center;
       border: 1px solid rgba(247, 231, 206, 0.4);
       padding: 3px;
@@ -728,45 +740,69 @@
       pointer-events: none;
     }
 
-    .swipe-hint {
+    /* Тонкие стрелки */
+    .dresscode-arrow {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #f7e7ce;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-      color: #f7e7ce;
-      font-family: "Forum", serif;
-      font-weight: 400;
-      font-size: clamp(13px, 1.5vw, 15px);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      opacity: 0.85;
+      opacity: 0.7;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .swipe-finger {
-      animation: swipeMove 2.2s ease-in-out infinite;
-      flex-shrink: 0;
+    .dresscode-arrow:hover {
+      opacity: 1;
     }
 
-    @keyframes swipeMove {
-      0%, 100% { transform: translateX(-6px); }
-      50% { transform: translateX(6px); }
+    .dresscode-arrow:active {
+      transform: scale(0.92);
     }
 
+    .dresscode-arrow svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      stroke-width: 1;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dresscode-arrow:disabled {
+      opacity: 0.2;
+      cursor: default;
+    }
+
+    /* Столбик оттенков — растягивается на высоту слайдера */
     .dresscode-palette {
       flex: 0 0 auto;
       display: flex;
-      gap: 15px;
-      align-items: center;
+      flex-direction: column;
+      gap: 0;
+      align-self: stretch;
+      width: 70px;
     }
 
     .dresscode-swatch {
-      width: 70px;
-      height: 70px;
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
       border: 1px solid rgba(247, 231, 206, 0.4);
       padding: 2px;
       object-fit: cover;
       display: block;
+    }
+
+    .dresscode-swatch + .dresscode-swatch {
+      margin-top: 6px;
     }
 
     /* =========================================
@@ -842,23 +878,29 @@
 
       .dresscode-content {
         flex-direction: column;
-        gap: 30px;
+        gap: 25px;
       }
 
-      .dresscode-slider-wrapper {
+      .dresscode-slider-area {
         width: 100%;
         max-width: 100%;
       }
 
       .dresscode-palette {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
+        flex-direction: row;
+        align-self: auto;
+        width: 100%;
+        height: 70px;
+        gap: 10px;
       }
 
       .dresscode-swatch {
-        width: 60px;
-        height: 60px;
+        flex: 1 1 0;
+        height: 100%;
+      }
+
+      .dresscode-swatch + .dresscode-swatch {
+        margin-top: 0;
       }
     }
 
@@ -875,7 +917,8 @@
       .program-column { gap: 35px; }
       .program-time { font-size: 22px; }
       .program-name { font-size: 12px; }
-      .dresscode-swatch { width: 52px; height: 52px; }
+      .dresscode-arrow { width: 26px; height: 26px; }
+      .dresscode-palette { height: 56px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -883,7 +926,7 @@
       .fade-up-element, .glamour-image, .date-large-3, .venue-content, .venue-image, .program-item, .dresscode-content {
         transition-duration: 0.01ms;
       }
-      .section-details::before, .section-details::after, .section-program::after, .swipe-finger {
+      .section-details::before, .section-details::after, .section-program::after {
         animation: none;
       }
     }
@@ -986,10 +1029,17 @@
   <section class="section-dresscode" id="section-dresscode">
     <div class="dresscode-inner">
       <h2 class="dresscode-title">Дресс-код</h2>
+      <p class="dresscode-text">
+        Мы будем признательны, если вы поддержите стилистику нашего праздника и выберете наряды в предложенной цветовой гамме.
+      </p>
 
       <div class="dresscode-content">
-        <!-- Слайдер с примерами -->
-        <div class="dresscode-slider-wrapper">
+        <!-- Слайдер со стрелками -->
+        <div class="dresscode-slider-area">
+          <button class="dresscode-arrow" id="dresscode-prev" type="button" aria-label="Предыдущее фото">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>
+          </button>
+
           <div class="dresscode-slider" id="dresscode-slider">
             <div class="dresscode-slide"><img src="Изображение 90.jpeg" alt="Дресс-код" draggable="false"></div>
             <div class="dresscode-slide"><img src="Изображение 89.jpeg" alt="Дресс-код" draggable="false"></div>
@@ -997,20 +1047,12 @@
             <div class="dresscode-slide"><img src="Изображение 91.jpeg" alt="Дресс-код" draggable="false"></div>
           </div>
 
-          <div class="swipe-hint">
-            <svg class="swipe-finger" viewBox="0 0 24 24" width="32" height="32" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                 aria-hidden="true">
-              <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v5"/>
-              <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6"/>
-              <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/>
-              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
-            </svg>
-            <span>Листайте</span>
-          </div>
+          <button class="dresscode-arrow" id="dresscode-next" type="button" aria-label="Следующее фото">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg>
+          </button>
         </div>
 
-        <!-- Полоска из 4 оттенков -->
+        <!-- Столбик оттенков на всю высоту слайдера -->
         <div class="dresscode-palette">
           <img src="Изображение 84.jpeg" alt="Оттенок 1" class="dresscode-swatch">
           <img src="Изображение 87.jpeg" alt="Оттенок 2" class="dresscode-swatch">
@@ -1133,47 +1175,55 @@
 
       document.querySelectorAll(".program-item").forEach(el => eventObserver.observe(el));
 
-      /* === 5. Слайдер дресс-кода (drag для мыши) === */
+      /* === 5. Слайдер дресс-кода со стрелками === */
       const dressSlider = document.getElementById("dresscode-slider");
-      if (dressSlider) {
-        let isDown = false;
-        let startX = 0;
-        let startScroll = 0;
+      const prevBtn = document.getElementById("dresscode-prev");
+      const nextBtn = document.getElementById("dresscode-next");
 
-        dressSlider.addEventListener("pointerdown", (e) => {
-          if (e.pointerType === "touch") return; // touch использует нативный скролл
-          isDown = true;
-          dressSlider.classList.add("dragging");
-          startX = e.clientX;
-          startScroll = dressSlider.scrollLeft;
-          try { dressSlider.setPointerCapture(e.pointerId); } catch (_) {}
-        });
+      if (dressSlider && prevBtn && nextBtn) {
+        const slides = dressSlider.querySelectorAll(".dresscode-slide");
+        const total = slides.length;
+        let current = 0;
 
-        dressSlider.addEventListener("pointermove", (e) => {
-          if (!isDown) return;
-          const dx = e.clientX - startX;
-          dressSlider.scrollLeft = startScroll - dx;
-        });
-
-        function snapToNearest() {
-          const slide = dressSlider.querySelector(".dresscode-slide");
-          if (!slide) return;
+        function getStep() {
+          const slide = slides[0];
+          if (!slide) return 0;
           const style = window.getComputedStyle(dressSlider);
           const gap = parseFloat(style.columnGap || style.gap) || 0;
-          const step = slide.offsetWidth + gap;
-          const idx = Math.round(dressSlider.scrollLeft / step);
-          dressSlider.classList.remove("dragging");
-          dressSlider.scrollTo({ left: idx * step, behavior: "smooth" });
+          return slide.offsetWidth + gap;
         }
 
-        const endDrag = () => {
-          if (!isDown) return;
-          isDown = false;
-          snapToNearest();
-        };
+        function goTo(index) {
+          current = Math.max(0, Math.min(total - 1, index));
+          dressSlider.scrollTo({ left: current * getStep(), behavior: "smooth" });
+          updateArrows();
+        }
 
-        dressSlider.addEventListener("pointerup", endDrag);
-        dressSlider.addEventListener("pointercancel", endDrag);
+        function updateArrows() {
+          prevBtn.disabled = current <= 0;
+          nextBtn.disabled = current >= total - 1;
+        }
+
+        prevBtn.addEventListener("click", () => goTo(current - 1));
+        nextBtn.addEventListener("click", () => goTo(current + 1));
+
+        // Синхронизация при ручном свайпе
+        let scrollTimeout = null;
+        dressSlider.addEventListener("scroll", () => {
+          if (scrollTimeout) clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(() => {
+            const step = getStep();
+            if (!step) return;
+            const idx = Math.round(dressSlider.scrollLeft / step);
+            if (idx !== current) {
+              current = Math.max(0, Math.min(total - 1, idx));
+              updateArrows();
+            }
+          }, 120);
+        }, { passive: true });
+
+        window.addEventListener("resize", updateArrows);
+        updateArrows();
       }
     });
   </script>
