@@ -1319,6 +1319,51 @@
         animation: none;
       }
     }
+
+    /* Единая типографика: все заголовки разделов одного размера, крупнее текста */
+    :root { --section-heading-size: clamp(30px, 4vw, 46px); --body-copy-size: clamp(16px, 1.4vw, 18px); }
+    .title-3, .venue-title, .program-title, .dresscode-title, .wishes-title,
+    .guest-title, .contacts-title {
+      font-size: var(--section-heading-size) !important;
+      line-height: 1.18;
+    }
+    .subtitle-3, .venue-text, .program-name, .dresscode-text, .wishes-hint,
+    .wish-heading, .wish-item p, .guest-copy, .guest-form label, .contacts-copy,
+    .contact-line { font-size: var(--body-copy-size) !important; }
+    .section-wishes { padding-bottom: 0; }
+    .wishes-header { margin-bottom: clamp(20px, 3vw, 36px); }
+    .envelope-wrapper { width: 100%; }
+    .envelope-img { width: 100%; height: auto; object-fit: contain; }
+    .envelope-seal-btn { width: clamp(58px, 10vw, 120px); height: clamp(58px, 10vw, 120px); }
+
+    /* Анкета и контакты в общей свадебной стилистике */
+    .guest-section, .contacts-section {
+      position: relative; z-index: 1; padding: clamp(48px, 7vw, 90px) 20px;
+      color: #f7e7ce; text-align: center; background: #260a12;
+    }
+    .guest-inner, .contacts-inner { width: min(100%, 720px); margin: 0 auto; }
+    .guest-title, .contacts-title { font-family: "Forum", serif; font-weight: 400; margin: 0 0 18px; }
+    .guest-copy, .contacts-copy { line-height: 1.7; margin: 0 auto 28px; color: #e8dccc; }
+    .guest-form { display: grid; gap: 16px; text-align: left; }
+    .guest-form label { display: grid; gap: 8px; color: #f7e7ce; }
+    .guest-form input, .guest-form select, .guest-form textarea {
+      width: 100%; box-sizing: border-box; padding: 13px 14px; border: 1px solid rgba(247,231,206,.45);
+      border-radius: 0; background: rgba(255,255,255,.06); color: #fffaf3; font: inherit;
+    }
+    .guest-form select option { color: #260a12; }
+    .guest-form textarea { min-height: 95px; resize: vertical; }
+    .guest-form button {
+      justify-self: center; margin-top: 8px; padding: 13px 28px; border: 1px solid #e8dccc;
+      background: transparent; color: #f7e7ce; font: inherit; letter-spacing: .06em; cursor: pointer;
+      transition: background .35s ease, color .35s ease;
+    }
+    .guest-form button:hover { background: #f7e7ce; color: #260a12; }
+    .contacts-section { background: #1d070d; padding-top: 42px; }
+    .contact-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px 36px; }
+    .contact-line { color: #f7e7ce; line-height: 1.6; }
+    .contact-line a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(247,231,206,.45); }
+    @media (max-width: 600px) { .guest-section, .contacts-section { padding-left: 18px; padding-right: 18px; } }
+
   </style>
 </head>
 
@@ -1458,11 +1503,11 @@
   <section class="section-wishes" id="section-wishes">
     <div class="wishes-header">
       <h2 class="wishes-title">Пожелания</h2>
-      <p class="wishes-hint">Нажмите на печать, чтобы прочитать всю информацию</p>
+      <p class="wishes-hint">Нажмите на конверт, чтобы прочитать пожелания</p>
     </div>
 
     <div class="envelope-wrapper">
-      <img src="Элегантный конверт с золотой печатью-Photoroom.png" alt="Конверт с печатью" class="envelope-img">
+      <img src="печать.png" alt="Конверт с печатью" class="envelope-img">
       <button class="envelope-seal-btn" id="open-wishes" type="button" aria-label="Открыть пожелания"></button>
     </div>
   </section>
@@ -1495,6 +1540,43 @@
     </div>
   </div>
 
+  <!-- АНКЕТА ГОСТЯ -->
+  <section class="guest-section" id="guest-rsvp">
+    <div class="guest-inner">
+      <h2 class="guest-title">Анкета гостя</h2>
+      <p class="guest-copy">Пожалуйста, заполните небольшую анкету, чтобы мы могли лучше подготовиться к празднику.</p>
+      <form class="guest-form" id="guest-form">
+        <label>Ваше имя и фамилия
+          <input name="guest-name" type="text" autocomplete="name" placeholder="Имя и фамилия" required>
+        </label>
+        <label>Сможете ли вы присутствовать?
+          <select name="attendance" required>
+            <option value="" selected disabled>Выберите ответ</option>
+            <option>С радостью буду</option>
+            <option>К сожалению, не смогу</option>
+          </select>
+        </label>
+        <label>Есть ли особенности питания или пожелания?
+          <textarea name="notes" placeholder="Напишите здесь, если есть"></textarea>
+        </label>
+        <button type="submit">Отправить ответ</button>
+      </form>
+      <p class="guest-copy" id="guest-form-status" role="status" aria-live="polite" style="margin-top:18px"></p>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="contacts-section" id="contacts">
+    <div class="contacts-inner">
+      <h2 class="contacts-title">Контакты</h2>
+      <p class="contacts-copy">Если у вас возникнут вопросы, напишите или позвоните нам.</p>
+      <div class="contact-list">
+        <div class="contact-line">Невеста: <a href="tel:+00000000000">укажите номер</a></div>
+        <div class="contact-line">Жених: <a href="tel:+00000000000">укажите номер</a></div>
+      </div>
+    </div>
+  </section>
+
   <!-- JAVASCRIPT -->
   <script>
     if ('scrollRestoration' in history) {
@@ -1503,6 +1585,15 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       const html = document.documentElement;
+      const guestForm = document.getElementById("guest-form");
+      const guestStatus = document.getElementById("guest-form-status");
+      if (guestForm && guestStatus) {
+        guestForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          guestStatus.textContent = "Анкета заполнена, но для отправки ответов нужно подключить адрес электронной почты или сервис формы.";
+        });
+      }
+
       const body = document.body;
       const curtain = document.getElementById("curtain");
       const sectionDetails = document.getElementById("section-details");
