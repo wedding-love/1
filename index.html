@@ -334,6 +334,7 @@
     .section-details.active .subtitle-3 { transition-delay: 1.0s; }
     .section-details.active .date-large-3 { transition-delay: 3.0s; }
 
+    /* ФОТОГРАФИЯ — УСКОРЕНО */
     .image-side {
       flex: 0 0 48%;
       min-width: 0;
@@ -356,7 +357,9 @@
       object-position: right bottom;
       opacity: 0;
       transform: translateX(100%);
-      transition: opacity 3s ease, transform 3s cubic-bezier(0.22, 1, 0.36, 1);
+      
+      /* Ускорили анимацию фото до 1.5 секунд */
+      transition: opacity 1.5s ease, transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
       filter: drop-shadow(0 20px 30px rgba(74, 14, 28, 0.15));
       will-change: opacity, transform;
     }
@@ -364,7 +367,8 @@
     .section-details.active .glamour-image {
       opacity: 1;
       transform: translateX(0);
-      transition-delay: 5.5s;
+      /* Задержка 2.5с (чуть раньше, чтобы не так долго ждать) */
+      transition-delay: 2.5s; 
     }
 
     /* =========================================
@@ -374,23 +378,21 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      /* Блок занимает столько места, сколько нужно */
       padding: 12vh 20px;
       display: flex;
       justify-content: center;
       align-items: center;
       
-      /* Фон локации */
-      background-image: url("Изображение 80.jpeg");
+      /* ИСПРАВЛЕНО: Новое изображение локации */
+      background-image: url("Изображение 12.jpeg");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
-      background-attachment: fixed; /* Эффект параллакса */
+      background-attachment: fixed; 
       
       isolation: isolate;
     }
 
-    /* Затемнение фона для читаемости */
     .section-venue::before {
       content: "";
       position: absolute;
@@ -399,13 +401,12 @@
       z-index: -1;
     }
 
-    /* Стеклянная карточка */
     .venue-card {
       position: relative;
       max-width: 600px;
       width: 100%;
-      background: rgba(252, 251, 249, 0.85); /* Полупрозрачный белый */
-      backdrop-filter: blur(12px); /* Эффект матового стекла */
+      background: rgba(252, 251, 249, 0.85); 
+      backdrop-filter: blur(12px); 
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 20px;
@@ -413,7 +414,6 @@
       text-align: center;
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
       
-      /* Начальное состояние для анимации */
       opacity: 0;
       transform: translateY(60px) scale(0.95);
       transition: opacity 2s ease, transform 2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -425,6 +425,9 @@
       transform: translateY(0) scale(1);
     }
 
+    /* ШРИФТЫ БЛОКА ЛОКАЦИИ (ТОЛЬКО 2 ШРИФТА) */
+    
+    /* Заголовок - рукописный (как "Дорогие близкие") */
     .venue-title {
       font-family: "Sloop ScriptOne", cursive;
       font-size: clamp(36px, 5vw, 60px);
@@ -433,6 +436,7 @@
       line-height: 1.1;
     }
 
+    /* Подзаголовок - Forum (как основной текст) */
     .venue-subtitle {
       font-family: "Forum", serif;
       font-size: clamp(14px, 2vw, 18px);
@@ -442,16 +446,17 @@
       margin-bottom: 15px;
     }
 
+    /* Адрес - Forum */
     .venue-address {
-      font-family: "Cinzel", serif;
+      font-family: "Forum", serif;
       font-size: clamp(18px, 2.5vw, 26px);
       color: #1a1a1a;
       line-height: 1.5;
       margin-bottom: 30px;
-      font-weight: 500;
+      font-weight: 400;
     }
 
-    /* Кнопка */
+    /* Кнопка - Forum */
     .venue-btn {
       display: inline-block;
       position: relative;
@@ -470,7 +475,6 @@
       border: 2px solid #4a0e1c;
     }
 
-    /* Анимация заливки кнопки */
     .venue-btn::before {
       content: "";
       position: absolute;
@@ -493,7 +497,6 @@
       width: 100%;
     }
 
-    /* Задержка для карточки, чтобы она выезжала после фона */
     .section-venue.active .venue-card {
       transition-delay: 0.3s;
     }
@@ -551,7 +554,6 @@
         transform: translateX(0);
       }
 
-      /* Мобильная адаптация блока локации */
       .section-venue {
         padding: 8vh 15px;
       }
@@ -702,8 +704,7 @@
         // Скрываем штору
         curtain.style.display = "none";
 
-        // Принудительно ставим скролл в самое начало. 
-        // Используем requestAnimationFrame, чтобы браузер успел перестроить DOM
+        // Принудительно ставим скролл в самое начало
         requestAnimationFrame(() => {
           window.scrollTo(0, 0);
           
