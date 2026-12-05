@@ -257,7 +257,7 @@
       width: 100%;
       min-height: 85vh; 
       background-color: #fcfbf9;
-      color: #4a0e1c; /* весь текст бордовый */
+      color: #4a0e1c;
       display: flex;
       flex-direction: row;
       align-items: stretch;
@@ -267,7 +267,6 @@
       overflow: hidden;
     }
 
-    /* Звездочки на фоне */
     .section-details::before {
       content: "";
       position: absolute;
@@ -335,7 +334,7 @@
       font-family: "Forum", serif;
       font-size: clamp(16px, 2vw, 22px);
       line-height: 1.6;
-      color: #4a0e1c; /* бордовый */
+      color: #4a0e1c;
       margin-bottom: 30px;
       letter-spacing: 1px;
       font-weight: 400;
@@ -349,7 +348,6 @@
       letter-spacing: 0.05em;
       margin-top: 10px;
       line-height: 1;
-      
       opacity: 0;
       transform: translateX(-100px);
       transition: opacity 1.8s cubic-bezier(0.25, 0.1, 0.25, 1), 
@@ -357,7 +355,6 @@
       will-change: opacity, transform;
     }
 
-    /* Анимация появления текста сбоку */
     .fade-up-element {
       opacity: 0;
       transform: translateX(-60px);
@@ -380,7 +377,6 @@
     .section-details.active .subtitle-3 { transition-delay: 1.3s; }
     .section-details.active .date-large-3 { transition-delay: 3.0s; }
 
-    /* Фото шампанского */
     .image-side {
       flex: 0 0 48%;
       min-width: 0;
@@ -449,7 +445,7 @@
       width: 100%;
       text-align: center;
       opacity: 0;
-      transform: translateX(80px); /* появляется справа */
+      transform: translateX(80px);
       transition: opacity 2s cubic-bezier(0.25, 0.1, 0.25, 1), 
                   transform 2s cubic-bezier(0.25, 0.1, 0.25, 1);
       will-change: opacity, transform;
@@ -481,7 +477,7 @@
       text-shadow: 0 1px 5px rgba(0,0,0,0.5);
     }
 
-    /* Фото локации: увеличено, прямоугольное, с рамкой */
+    /* ФОТО ЛОКАЦИИ — ВЕРНУЛИ Изображение 12.jpeg */
     .venue-image {
       display: block;
       width: 100%;
@@ -493,9 +489,8 @@
       background-color: transparent;
       object-fit: cover; 
       object-position: center; 
-      
       opacity: 0;
-      transform: translateX(-60px); /* появляется слева */
+      transform: translateX(-60px);
       transition: opacity 1.5s cubic-bezier(0.25, 0.1, 0.25, 1), 
                   transform 1.5s cubic-bezier(0.25, 0.1, 0.25, 1);
       will-change: opacity, transform;
@@ -548,7 +543,156 @@
     }
 
     /* =========================================
-       МОБИЛЬНАЯ ВЕРСИЯ
+       ПЯТЫЙ БЛОК — ПРОГРАММА ДНЯ
+    ========================================= */
+    .section-program {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background-color: #fcfbf9;
+      padding: 8vh 20px 10vh;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Звездочки на фоне программы */
+    .section-program::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        radial-gradient(1.5px 1.5px at 15% 25%, rgba(212, 175, 55, 0.5), transparent),
+        radial-gradient(2px 2px at 70% 15%, rgba(212, 175, 55, 0.4), transparent),
+        radial-gradient(1px 1px at 45% 60%, rgba(212, 175, 55, 0.6), transparent),
+        radial-gradient(2px 2px at 85% 80%, rgba(212, 175, 55, 0.4), transparent),
+        radial-gradient(1.5px 1.5px at 25% 90%, rgba(212, 175, 55, 0.5), transparent);
+      background-size: 400px 400px;
+      animation: twinkleStars 8s infinite alternate ease-in-out;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .program-title {
+      font-family: "Sloop ScriptOne", cursive;
+      font-size: clamp(36px, 5.5vw, 72px);
+      color: #4a0e1c;
+      text-align: center;
+      margin-bottom: 40px;
+      line-height: 1.1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .program-track {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      height: 100vh;
+      min-height: 700px;
+      z-index: 1;
+    }
+
+    /* SVG линии */
+    .program-svg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .program-svg-mobile {
+      display: none;
+    }
+
+    /* Сердечко, путешествующее по линии */
+    .program-heart {
+      position: absolute;
+      z-index: 5;
+      transform: translate(-50%, -50%);
+      transition: left 0.15s linear, top 0.15s linear;
+      will-change: left, top;
+      filter: drop-shadow(0 3px 8px rgba(74, 14, 28, 0.4));
+      animation: heartPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.15); }
+    }
+
+    /* Точки на линии */
+    .program-dot {
+      position: absolute;
+      top: var(--y);
+      left: 28%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #4a0e1c;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      box-shadow: 0 0 0 3px rgba(252, 251, 249, 1), 0 0 0 4px rgba(74, 14, 28, 0.3);
+    }
+
+    .program-dot.dot-right {
+      left: 72%;
+    }
+
+    /* События */
+    .program-event {
+      position: absolute;
+      top: var(--y);
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1), 
+                  transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+      will-change: opacity, transform;
+    }
+
+    .program-event.event-left {
+      right: calc(72% + 30px);
+      text-align: right;
+      transform: translateY(-50%) translateX(-30px);
+    }
+
+    .program-event.event-right {
+      left: calc(72% + 30px);
+      text-align: left;
+      transform: translateY(-50%) translateX(30px);
+    }
+
+    .program-event.visible {
+      opacity: 1;
+    }
+
+    .program-event.event-left.visible {
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .program-event.event-right.visible {
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .event-time {
+      font-family: 'Sloop ScriptOne', cursive;
+      font-size: clamp(28px, 3.5vw, 44px);
+      color: #4a0e1c;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .event-name {
+      font-family: 'Forum', serif;
+      font-size: clamp(14px, 1.5vw, 18px);
+      color: #4a0e1c;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* =========================================
+       АДАПТАЦИЯ
     ========================================= */
     @media (max-width: 900px) {
       .section-details {
@@ -605,10 +749,42 @@
       }
       
       .venue-image {
-        height: 220px; /* поменьше на мобильных */
+        height: 220px;
         max-width: 100%;
         margin-top: 0;
       }
+    }
+
+    /* МОБИЛЬНАЯ ВЕРСИЯ ПРОГРАММЫ */
+    @media (max-width: 768px) {
+      .program-svg-desktop { display: none; }
+      .program-svg-mobile { display: block; }
+
+      .program-track {
+        height: 90vh;
+        min-height: 600px;
+      }
+
+      .program-dot,
+      .program-dot.dot-right {
+        left: 20%;
+      }
+
+      .program-event.event-left,
+      .program-event.event-right {
+        left: calc(20% + 40px);
+        right: auto;
+        text-align: left;
+        transform: translateY(-50%) translateX(30px);
+      }
+
+      .program-event.event-left.visible,
+      .program-event.event-right.visible {
+        transform: translateY(-50%) translateX(0);
+      }
+
+      .event-time { font-size: clamp(24px, 6vw, 36px); }
+      .event-name { font-size: clamp(12px, 3vw, 15px); letter-spacing: 1px; }
     }
 
     @media (max-width: 380px) {
@@ -624,10 +800,10 @@
 
     @media (prefers-reduced-motion: reduce) {
       html.scrollable, body.scrollable { scroll-behavior: auto; }
-      .fade-up-element, .glamour-image, .date-large-3, .venue-content, .venue-image { 
+      .fade-up-element, .glamour-image, .date-large-3, .venue-content, .venue-image, .program-event { 
         transition-duration: 0.01ms; 
       }
-      .section-details::before, .section-details::after {
+      .section-details::before, .section-details::after, .section-program::after, .program-heart {
         animation: none;
       }
     }
@@ -664,41 +840,88 @@
 
   <!-- БЕЛЫЙ БЛОК С ТЕКСТОМ -->
   <div class="section-details" id="section-details">
-    
     <div class="text-side">
       <div class="title-3 fade-up-element">Дорогие близкие и друзья</div>
-      
       <div class="subtitle-3 fade-up-element">
         С трепетом и радостью приглашаем вас разделить с нами один из самых важных и счастливых дней в нашей жизни. Мы будем искренне рады видеть вас на нашем торжестве, посвященном дню создания нашей семьи. Ваше присутствие сделает этот праздник по-настоящему особенным!
       </div>
-      
       <div class="date-large-3">01.12.2026</div>
     </div>
-
     <div class="image-side">
       <img src="шампанское.png" alt="Шампанское" class="glamour-image">
     </div>
-
   </div>
 
   <!-- БЛОК МЕСТО ПРОВЕДЕНИЯ -->
   <div class="section-venue" id="section-venue">
-    
     <div class="venue-content">
       <h2 class="venue-title">Место проведения</h2>
-      
       <div class="venue-text">Ресторан "Времена года"</div>
-      
-      <img src="Изображение 83.jpeg" alt="Ресторан" class="venue-image">
-      
+      <!-- Вернули предыдущее фото локации -->
+      <img src="Изображение 12.jpeg" alt="Ресторан" class="venue-image">
       <div class="venue-text">г. Москва, ул. Пушкина, д. 10</div>
-      
       <a href="https://yandex.ru/maps/?text=Москва,%20ул.%20Пушкина,%20д.%2010" target="_blank" class="venue-btn">
         Показать на карте
       </a>
     </div>
-
   </div>
+
+  <!-- БЛОК ПРОГРАММА ДНЯ -->
+  <section class="section-program" id="section-program">
+    <h2 class="program-title">Программа дня</h2>
+    
+    <div class="program-track" id="program-track">
+      
+      <!-- SVG зигзаг для десктопа -->
+      <svg class="program-svg program-svg-desktop" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path class="program-path" 
+              d="M 50 3 L 28 22 L 72 42 L 28 62 L 72 82 L 50 97" 
+              fill="none" stroke="#4a0e1c" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      </svg>
+      
+      <!-- SVG вертикальная линия для мобильных -->
+      <svg class="program-svg program-svg-mobile" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path class="program-path" 
+              d="M 20 3 L 20 97" 
+              fill="none" stroke="#4a0e1c" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      </svg>
+      
+      <!-- Сердечко путешественник -->
+      <div class="program-heart" id="program-heart">
+        <svg viewBox="0 0 24 24" fill="#4a0e1c" width="32" height="32">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      
+      <!-- Точки на линии -->
+      <div class="program-dot" style="--y: 22%;"></div>
+      <div class="program-dot dot-right" style="--y: 42%;"></div>
+      <div class="program-dot" style="--y: 62%;"></div>
+      <div class="program-dot dot-right" style="--y: 82%;"></div>
+      
+      <!-- События -->
+      <div class="program-event event-left" style="--y: 22%;">
+        <div class="event-time">14:00</div>
+        <div class="event-name">Сбор гостей</div>
+      </div>
+      
+      <div class="program-event event-right" style="--y: 42%;">
+        <div class="event-time">15:00</div>
+        <div class="event-name">Церемония</div>
+      </div>
+      
+      <div class="program-event event-left" style="--y: 62%;">
+        <div class="event-time">17:00</div>
+        <div class="event-name">Банкет</div>
+      </div>
+      
+      <div class="program-event event-right" style="--y: 82%;">
+        <div class="event-time">22:00</div>
+        <div class="event-name">Фейерверк</div>
+      </div>
+      
+    </div>
+  </section>
 
   <!-- JAVASCRIPT -->
   <script>
@@ -712,10 +935,13 @@
       const curtain = document.getElementById("curtain");
       const sectionDetails = document.getElementById("section-details");
       const sectionVenue = document.getElementById("section-venue");
+      const programTrack = document.getElementById("program-track");
+      const programHeart = document.getElementById("program-heart");
 
       let curtainOpened = false;
       let scrollEnabled = false;
 
+      /* === 1. Разбиваем имена на буквы === */
       const textElements = document.querySelectorAll(".big-letter, .name-text, .ampersand, .date-text");
       let globalCharIndex = 0;
 
@@ -736,11 +962,10 @@
 
       function animateLetters() {
         const chars = document.querySelectorAll(".char");
-        chars.forEach((char) => {
-          char.classList.add("animate");
-        });
+        chars.forEach((char) => char.classList.add("animate"));
       }
 
+      /* === 2. Прокрутка === */
       function enableScroll() {
         if (scrollEnabled) return;
         scrollEnabled = true;
@@ -750,6 +975,8 @@
           html.classList.add("scrollable");
           body.classList.add("scrollable");
           setTimeout(() => { animateLetters(); }, 300);
+          // Первичное позиционирование сердечка
+          setTimeout(updateHeart, 500);
         });
       }
 
@@ -768,6 +995,7 @@
         enableScroll();
       });
 
+      /* === 3. Появление блоков при прокрутке === */
       const observerDetails = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -776,7 +1004,6 @@
           }
         });
       }, { threshold: 0.2, rootMargin: "0px 0px -5% 0px" });
-
       observerDetails.observe(sectionDetails);
 
       const observerVenue = new IntersectionObserver((entries) => {
@@ -787,8 +1014,62 @@
           }
         });
       }, { threshold: 0.3, rootMargin: "0px 0px -5% 0px" });
-
       observerVenue.observe(sectionVenue);
+
+      /* === 4. Появление событий в программе === */
+      const eventObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            eventObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+
+      document.querySelectorAll(".program-event").forEach(el => eventObserver.observe(el));
+
+      /* === 5. Движение сердечка по пути === */
+      function getVisiblePath() {
+        const paths = document.querySelectorAll('.program-path');
+        for (const p of paths) {
+          if (p.getBoundingClientRect().width > 0) return p;
+        }
+        return paths[0];
+      }
+
+      function updateHeart() {
+        if (!programTrack || !programHeart) return;
+        
+        const pathEl = getVisiblePath();
+        if (!pathEl) return;
+
+        const trackRect = programTrack.getBoundingClientRect();
+        const vh = window.innerHeight;
+
+        // Прогресс: 0 когда верх трека внизу экрана, 1 когда низ трека вверху
+        const scrolled = vh - trackRect.top;
+        const total = vh + trackRect.height;
+        let progress = scrolled / total;
+        progress = Math.max(0, Math.min(1, progress));
+
+        const len = pathEl.getTotalLength();
+        const point = pathEl.getPointAtLength(len * progress);
+
+        programHeart.style.left = point.x + '%';
+        programHeart.style.top = point.y + '%';
+      }
+
+      let rafId = null;
+      function onScroll() {
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          updateHeart();
+        });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", updateHeart);
     });
   </script>
 
