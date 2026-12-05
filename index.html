@@ -621,28 +621,33 @@
     }
 
     /* =========================================
-       ШЕСТОЙ БЛОК — ДРЕСС-КОД
+       ШЕСТОЙ БЛОК — ДРЕСС-КОД (на белом фоне)
     ========================================= */
     .section-dresscode {
       position: relative;
       z-index: 1;
       width: 100%;
-      padding: 10vh 20px;
-      background-image: url("Изображение 80.jpeg");
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      isolation: isolate;
+      background-color: #fcfbf9;
+      padding: 8vh 20px 10vh;
       overflow: hidden;
+      isolation: isolate;
     }
 
-    .section-dresscode::before {
+    /* Те же золотые звёздочки, что в «Программе дня» */
+    .section-dresscode::after {
       content: "";
       position: absolute;
-      inset: 0;
-      background: rgba(24, 5, 9, 0.6);
-      z-index: -1;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image:
+        radial-gradient(1.5px 1.5px at 15% 25%, rgba(212, 175, 55, 0.5), transparent),
+        radial-gradient(2px 2px at 70% 15%, rgba(212, 175, 55, 0.4), transparent),
+        radial-gradient(1px 1px at 45% 60%, rgba(212, 175, 55, 0.6), transparent),
+        radial-gradient(2px 2px at 85% 80%, rgba(212, 175, 55, 0.4), transparent),
+        radial-gradient(1.5px 1.5px at 25% 90%, rgba(212, 175, 55, 0.5), transparent);
+      background-size: 400px 400px;
+      animation: twinkleStars 8s infinite alternate ease-in-out;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .dresscode-inner {
@@ -652,28 +657,35 @@
       z-index: 1;
     }
 
+    /* Бант перед заголовком */
+    .dresscode-bow {
+      display: block;
+      width: clamp(80px, 11vw, 140px);
+      height: auto;
+      margin: 0 auto 15px;
+      object-fit: contain;
+    }
+
     .dresscode-title {
       font-family: "Forum", serif;
       font-weight: 400;
       font-size: clamp(32px, 4vw, 48px);
-      color: #f7e7ce;
+      color: #4a0e1c;
       text-align: center;
       margin-bottom: 20px;
       line-height: 1.2;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
     }
 
     .dresscode-text {
       font-family: "Forum", serif;
       font-weight: 400;
       font-size: clamp(15px, 1.8vw, 18px);
-      color: #e8dccc;
+      color: #4a0e1c;
       text-align: center;
       line-height: 1.6;
       letter-spacing: 1px;
       max-width: 700px;
       margin: 0 auto 50px;
-      text-shadow: 0 1px 5px rgba(0,0,0,0.5);
     }
 
     /* 70 / 30 — слайдер слева, столбик оттенков справа, всегда в одну строку */
@@ -728,7 +740,7 @@
     .dresscode-slide {
       flex: 0 0 100%;
       scroll-snap-align: center;
-      border: 1px solid rgba(247, 231, 206, 0.4);
+      border: 1px solid rgba(74, 14, 28, 0.3);
       padding: 3px;
       box-sizing: border-box;
     }
@@ -742,7 +754,7 @@
       pointer-events: none;
     }
 
-    /* Тонкие стрелки */
+    /* Тонкие стрелки — теперь тёмные под белый фон */
     .dresscode-arrow {
       flex: 0 0 auto;
       width: 32px;
@@ -750,7 +762,7 @@
       background: transparent;
       border: none;
       padding: 0;
-      color: #f7e7ce;
+      color: #4a0e1c;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -791,7 +803,7 @@
       flex: 1 1 0;
       min-height: 0;
       width: 100%;
-      border: 1px solid rgba(247, 231, 206, 0.4);
+      border: 1px solid rgba(74, 14, 28, 0.3);
       padding: 2px;
       object-fit: cover;
       display: block;
@@ -914,7 +926,7 @@
       .fade-up-element, .glamour-image, .date-large-3, .venue-content, .venue-image, .program-item, .dresscode-content {
         transition-duration: 0.01ms;
       }
-      .section-details::before, .section-details::after, .section-program::after {
+      .section-details::before, .section-details::after, .section-program::after, .section-dresscode::after {
         animation: none;
       }
     }
@@ -1016,6 +1028,7 @@
   <!-- БЛОК ДРЕСС-КОД -->
   <section class="section-dresscode" id="section-dresscode">
     <div class="dresscode-inner">
+      <img src="Бархатный бордовый бант на белом фоне-2.png" alt="" class="dresscode-bow">
       <h2 class="dresscode-title">Дресс-код</h2>
       <p class="dresscode-text">
         Мы будем признательны, если вы поддержите стилистику нашего праздника и выберете наряды в предложенной цветовой гамме.
