@@ -152,7 +152,6 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      /* Уменьшили верхний отступ, чтобы имена были выше */
       padding: 8vh 20px 40px; 
       background-image: url("portrait.png");
       background-position: center;
@@ -256,15 +255,16 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
+      /* Уменьшили высоту, чтобы блок был компактнее */
+      min-height: 85vh; 
       background-color: #fcfbf9;
       color: #1a1a1a;
       display: flex;
       flex-direction: row;
       align-items: stretch;
       justify-content: space-between;
-      padding: 10vh 0 0 8vw;
+      /* Уменьшили отступы сверху и снизу */
+      padding: 6vh 0 6vh 8vw;
       gap: 20px;
       overflow: hidden;
     }
@@ -277,7 +277,6 @@
       align-items: flex-start;
       justify-content: center;
       max-width: 650px;
-      padding-bottom: 10vh;
     }
 
     .title-3 {
@@ -310,13 +309,13 @@
     }
 
     /* =========================================
-       ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА СВЕРХУ ВНИЗ
+       ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА (МЕДЛЕННЕЕ)
     ========================================= */
     .fade-up-element {
       opacity: 0;
-      /* Теперь текст падает сверху */
       transform: translateY(-50px);
-      transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      /* Увеличили время анимации до 2.5 секунд */
+      transition: opacity 2.5s ease, transform 2.5s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
@@ -325,13 +324,13 @@
       transform: translateY(0);
     }
 
-    /* Задержки для поочередного появления */
-    .section-details.active .title-3 { transition-delay: 0.15s; }
-    .section-details.active .subtitle-3 { transition-delay: 0.45s; }
-    .section-details.active .date-large-3 { transition-delay: 0.75s; }
+    /* Выстроили задержки по порядку: Заголовок -> Текст -> Дата */
+    .section-details.active .title-3 { transition-delay: 0.2s; }
+    .section-details.active .subtitle-3 { transition-delay: 1.0s; }
+    .section-details.active .date-large-3 { transition-delay: 1.8s; }
 
     /* =========================================
-       ФОТОГРАФИЯ — СПРАВА НАЛЕВО
+       ФОТОГРАФИЯ — СПРАВА НАЛЕВО (ПОСЛЕ ДАТЫ)
     ========================================= */
     .image-side {
       flex: 0 0 48%;
@@ -340,12 +339,13 @@
       display: flex;
       align-items: stretch;
       justify-content: flex-end;
-      height: auto;
-      min-height: 100vh;
-      min-height: 100dvh;
+      
+      /* Уменьшили высоту контейнера фото */
+      height: 70vh; 
       margin: 0;
       padding: 0;
       overflow: hidden;
+      align-self: center; /* Центрируем фото по высоте блока */
     }
 
     .glamour-image {
@@ -356,7 +356,9 @@
       object-position: right bottom;
       opacity: 0;
       transform: translateX(100%);
-      transition: opacity 1.8s ease, transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+      
+      /* Медленная анимация фото (3 секунды) */
+      transition: opacity 3s ease, transform 3s cubic-bezier(0.22, 1, 0.36, 1);
       filter: drop-shadow(0 20px 30px rgba(74, 14, 28, 0.15));
       will-change: opacity, transform;
     }
@@ -364,7 +366,9 @@
     .section-details.active .glamour-image {
       opacity: 1;
       transform: translateX(0);
-      transition-delay: 0.2s;
+      
+      /* Фото начинает выезжать только через 2.5 секунды (после даты) */
+      transition-delay: 2.5s;
     }
 
     /* =========================================
@@ -374,10 +378,9 @@
       .section-details {
         flex-direction: column;
         align-items: stretch;
-        min-height: 100vh;
-        min-height: 100dvh;
-        padding: 8vh 20px 0;
-        gap: 40px;
+        min-height: auto; /* На мобильных высота зависит от контента */
+        padding: 6vh 20px 0;
+        gap: 30px;
         justify-content: flex-start;
       }
 
@@ -398,9 +401,9 @@
       .image-side {
         flex: none;
         width: calc(100% + 40px);
-        height: 50vh;
-        height: 50dvh;
-        min-height: 350px;
+        height: 45vh; /* Уменьшили на мобильных */
+        height: 45dvh;
+        min-height: 300px;
         align-self: flex-end;
         margin: 0 -20px 0 0;
         padding: 0;
@@ -433,7 +436,7 @@
       .ampersand { font-size: 30px; }
       .date-text { font-size: 12px; letter-spacing: 0.2em; }
       .date-large-3 { font-size: 90px; }
-      .image-side { height: 45vh; height: 45dvh; min-height: 300px; }
+      .image-side { height: 40vh; height: 40dvh; min-height: 280px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -533,7 +536,6 @@
         if (scrollEnabled) return;
         scrollEnabled = true;
 
-        // ВАЖНО: Принудительно ставим скролл в начало, чтобы под шторой был блок с именами
         window.scrollTo(0, 0);
 
         html.classList.add("scrollable");
@@ -549,7 +551,6 @@
         curtainOpened = true;
         curtain.classList.add("opened");
 
-        // Страховка на случай, если transitionend не сработает
         setTimeout(() => {
           if (!scrollEnabled) enableScroll();
         }, 4500);
@@ -565,14 +566,13 @@
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            // Запускаем анимации, когда блок появился в зоне видимости
             entry.target.classList.add("active");
             observer.unobserve(entry.target);
           }
         });
       }, { 
-        threshold: 0.3, // Блок должен быть виден хотя бы на 30%
-        rootMargin: "0px 0px -10% 0px" 
+        threshold: 0.2, // Срабатывает, когда видно 20% блока
+        rootMargin: "0px 0px -5% 0px" 
       });
 
       observer.observe(sectionDetails);
