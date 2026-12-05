@@ -249,7 +249,7 @@
     }
 
     /* =========================================
-       ТРЕТИЙ БЛОК — БЕЛЫЙ ФОН
+       ТРЕТИЙ БЛОК — БЕЛЫЙ ФОН (ТЕКСТ)
     ========================================= */
     .section-details {
       position: relative;
@@ -294,13 +294,12 @@
       letter-spacing: 1px;
     }
 
-    /* ДАТА: Тот же шрифт, без жирности и обводки */
     .date-large-3 {
       font-family: "Sloop ScriptOne", cursive;
       font-size: clamp(100px, 14vw, 200px);
-      font-weight: normal; /* Без жирности */
-      -webkit-text-stroke: 0px; /* Без обводки (для вебкит) */
-      text-shadow: none; /* Без тени/обводки */
+      font-weight: normal;
+      -webkit-text-stroke: 0px;
+      text-shadow: none;
       color: #4a0e1c;
       letter-spacing: 0.05em;
       border: none;
@@ -308,16 +307,12 @@
       margin-top: 10px;
       line-height: 1;
       
-      /* Начальное состояние для анимации слева направо */
       opacity: 0;
       transform: translateX(-100px);
       transition: opacity 2.5s ease, transform 2.5s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
-    /* =========================================
-       ПЛАВНОЕ ПОЯВЛЕНИЕ ТЕКСТА СВЕРХУ ВНИЗ
-    ========================================= */
     .fade-up-element {
       opacity: 0;
       transform: translateY(-50px);
@@ -330,25 +325,15 @@
       transform: translateY(0);
     }
 
-    /* Анимация даты (слева направо) */
     .section-details.active .date-large-3 {
       opacity: 1;
       transform: translateX(0);
     }
 
-    /* Выстраиваем задержки по очереди:
-       1. Заголовок (0.2с)
-       2. Текст (1.0с)
-       3. Дата (3.0с) - когда текст уже почти появился
-       4. Фото (5.5с) - когда дата уже выехала
-    */
     .section-details.active .title-3 { transition-delay: 0.2s; }
     .section-details.active .subtitle-3 { transition-delay: 1.0s; }
     .section-details.active .date-large-3 { transition-delay: 3.0s; }
 
-    /* =========================================
-       ФОТОГРАФИЯ — СПРАВА НАЛЕВО
-    ========================================= */
     .image-side {
       flex: 0 0 48%;
       min-width: 0;
@@ -379,7 +364,138 @@
     .section-details.active .glamour-image {
       opacity: 1;
       transform: translateX(0);
-      transition-delay: 5.5s; /* Фото выезжает после появления даты */
+      transition-delay: 5.5s;
+    }
+
+    /* =========================================
+       ЧЕТВЕРТЫЙ БЛОК — МЕСТО ПРОВЕДЕНИЯ
+    ========================================= */
+    .section-venue {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      /* Блок занимает столько места, сколько нужно */
+      padding: 12vh 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      /* Фон локации */
+      background-image: url("Изображение 80.jpeg");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed; /* Эффект параллакса */
+      
+      isolation: isolate;
+    }
+
+    /* Затемнение фона для читаемости */
+    .section-venue::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(24, 5, 9, 0.5);
+      z-index: -1;
+    }
+
+    /* Стеклянная карточка */
+    .venue-card {
+      position: relative;
+      max-width: 600px;
+      width: 100%;
+      background: rgba(252, 251, 249, 0.85); /* Полупрозрачный белый */
+      backdrop-filter: blur(12px); /* Эффект матового стекла */
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      padding: 50px 40px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+      
+      /* Начальное состояние для анимации */
+      opacity: 0;
+      transform: translateY(60px) scale(0.95);
+      transition: opacity 2s ease, transform 2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .section-venue.active .venue-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .venue-title {
+      font-family: "Sloop ScriptOne", cursive;
+      font-size: clamp(36px, 5vw, 60px);
+      color: #4a0e1c;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .venue-subtitle {
+      font-family: "Forum", serif;
+      font-size: clamp(14px, 2vw, 18px);
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .venue-address {
+      font-family: "Cinzel", serif;
+      font-size: clamp(18px, 2.5vw, 26px);
+      color: #1a1a1a;
+      line-height: 1.5;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+
+    /* Кнопка */
+    .venue-btn {
+      display: inline-block;
+      position: relative;
+      padding: 15px 40px;
+      font-family: "Forum", serif;
+      font-size: clamp(14px, 2vw, 18px);
+      color: #fff;
+      background-color: #4a0e1c;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-radius: 50px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 20px rgba(74, 14, 28, 0.2);
+      border: 2px solid #4a0e1c;
+    }
+
+    /* Анимация заливки кнопки */
+    .venue-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      background-color: #fcfbf9;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+
+    .venue-btn:hover {
+      color: #4a0e1c;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(74, 14, 28, 0.3);
+    }
+
+    .venue-btn:hover::before {
+      width: 100%;
+    }
+
+    /* Задержка для карточки, чтобы она выезжала после фона */
+    .section-venue.active .venue-card {
+      transition-delay: 0.3s;
     }
 
     /* =========================================
@@ -434,11 +550,19 @@
       .section-details.active .glamour-image {
         transform: translateX(0);
       }
+
+      /* Мобильная адаптация блока локации */
+      .section-venue {
+        padding: 8vh 15px;
+      }
+      .venue-card {
+        padding: 30px 20px;
+      }
+      .venue-address {
+        margin-bottom: 25px;
+      }
     }
 
-    /* =========================================
-       МАЛЕНЬКИЕ ЭКРАНЫ
-    ========================================= */
     @media (max-width: 380px) {
       .section-names { padding: 6vh 10px 30px; }
       .names-layout { gap: 2vw; }
@@ -452,7 +576,9 @@
 
     @media (prefers-reduced-motion: reduce) {
       html.scrollable, body.scrollable { scroll-behavior: auto; }
-      .fade-up-element, .glamour-image, .date-large-3 { transition-duration: 0.01ms; }
+      .fade-up-element, .glamour-image, .date-large-3, .venue-card { 
+        transition-duration: 0.01ms; 
+      }
     }
   </style>
 </head>
@@ -489,15 +615,12 @@
   <div class="section-details" id="section-details">
     
     <div class="text-side">
-      <!-- Заголовок (падает сверху) -->
       <div class="title-3 fade-up-element">Дорогие близкие и друзья</div>
       
-      <!-- Текст (падает сверху) -->
       <div class="subtitle-3 fade-up-element">
         С трепетом и радостью приглашаем вас разделить с нами один из самых важных и счастливых дней в нашей жизни. Мы будем искренне рады видеть вас на нашем торжестве, посвященном дню создания нашей семьи. Ваше присутствие сделает этот праздник по-настоящему особенным!
       </div>
       
-      <!-- Дата (выезжает слева направо) -->
       <div class="date-large-3">01.12.2026</div>
     </div>
 
@@ -507,13 +630,39 @@
 
   </div>
 
+  <!-- БЛОК МЕСТО ПРОВЕДЕНИЯ -->
+  <div class="section-venue" id="section-venue">
+    
+    <div class="venue-card">
+      <h2 class="venue-title">Место проведения</h2>
+      <div class="venue-subtitle">Ресторан "Времена года"</div>
+      
+      <!-- Замените адрес на свой -->
+      <div class="venue-address">
+        г. Москва, ул. Пушкина, д. 10
+      </div>
+      
+      <!-- Замените ссылку на вашу точку на карте -->
+      <a href="https://yandex.ru/maps/?text=Москва,%20ул.%20Пушкина,%20д.%2010" target="_blank" class="venue-btn">
+        Показать на карте
+      </a>
+    </div>
+
+  </div>
+
   <!-- JAVASCRIPT -->
   <script>
+    // Отключаем автоматическое восстановление скролла браузером
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       const html = document.documentElement;
       const body = document.body;
       const curtain = document.getElementById("curtain");
       const sectionDetails = document.getElementById("section-details");
+      const sectionVenue = document.getElementById("section-venue");
 
       let curtainOpened = false;
       let scrollEnabled = false;
@@ -545,18 +694,24 @@
         });
       }
 
-      // 3. ВКЛЮЧЕНИЕ ПРОКРУТКИ
+      // 3. ВКЛЮЧЕНИЕ ПРОКРУТКИ (С ИСПРАВЛЕНИЕМ БАГА)
       function enableScroll() {
         if (scrollEnabled) return;
         scrollEnabled = true;
 
-        window.scrollTo(0, 0);
-
-        html.classList.add("scrollable");
-        body.classList.add("scrollable");
+        // Скрываем штору
         curtain.style.display = "none";
 
-        setTimeout(() => { animateLetters(); }, 300);
+        // Принудительно ставим скролл в самое начало. 
+        // Используем requestAnimationFrame, чтобы браузер успел перестроить DOM
+        requestAnimationFrame(() => {
+          window.scrollTo(0, 0);
+          
+          html.classList.add("scrollable");
+          body.classList.add("scrollable");
+
+          setTimeout(() => { animateLetters(); }, 300);
+        });
       }
 
       // 4. ОТКРЫТИЕ ШТОРЫ
@@ -577,19 +732,29 @@
       });
 
       // 5. АНИМАЦИЯ БЕЛОГО БЛОКА ПРИ ВИДИМОСТИ
-      const observer = new IntersectionObserver((entries) => {
+      const observerDetails = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("active");
-            observer.unobserve(entry.target);
+            observerDetails.unobserve(entry.target);
           }
         });
-      }, { 
-        threshold: 0.2,
-        rootMargin: "0px 0px -5% 0px" 
-      });
+      }, { threshold: 0.2, rootMargin: "0px 0px -5% 0px" });
 
-      observer.observe(sectionDetails);
+      observerDetails.observe(sectionDetails);
+
+      // 6. АНИМАЦИЯ БЛОКА С ЛОКАЦИЕЙ ПРИ ВИДИМОСТИ
+      const observerVenue = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observerVenue.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3, rootMargin: "0px 0px -5% 0px" });
+
+      observerVenue.observe(sectionVenue);
+
     });
   </script>
 
